@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAE 2.1 – Construire un réseau</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Styles pour la topologie */
+    .topo-container {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-top: 0.75rem;
+      overflow-x: auto;
+    }
+    .topo-container svg {
+      width: 100%;
+      height: auto;
+      min-width: 600px;
+      display: block;
+    }
+    .topo-caption {
+      padding: 0.6rem 0.8rem 0.3rem;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--text-dim);
+      text-align: center;
+      border-top: 1px solid var(--border);
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+    }
+    /* Styles pour les images de l'application */
+    .screenshot-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+    .screenshot-card {
+      flex: 1 1 280px;
+      max-width: 400px;
+      min-width: 200px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .screenshot-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .screenshot-card .caption {
+      padding: 0.4rem 0.8rem;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--text-dim);
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-label">Portfolio</div>
+    <div class="logo-name">Étudiant RT</div>
+    <div class="logo-sub">IUT Colmar · Dép. Réseaux &amp; Télécoms</div>
+  </div>
+  <div class="rack-label">// Navigation</div>
+  <a href="index.html" class="nav-link"><span class="port-dot"></span><span>Accueil</span></a>
+  <div class="rack-label">// SAE · Semestre 1</div>
+  <a href="sae102.html" class="nav-link"><span class="port-dot"></span><span class="sae-num">1.02</span><span>Réseaux informatiques</span></a>
+  <a href="sae104.html" class="nav-link"><span class="port-dot"></span><span class="sae-num">1.04</span><span>Se présenter sur Internet</span></a>
+  <a href="sae105.html" class="nav-link"><span class="port-dot"></span><span class="sae-num">1.05</span><span>Traiter les données</span></a>
+  <a href="sae11.html" class="nav-link"><span class="port-dot"></span><span class="sae-num">1.1</span><span>Hygiène Informatique</span></a>
+  <div class="rack-label">// SAE · Semestre 2</div>
+  <a href="sae202.html" class="nav-link"><span class="port-dot"></span><span class="sae-num">2.02</span><span>Web Radio</span></a>
+  <a href="sae21.html" class="nav-link active"><span class="port-dot"></span><span class="sae-num">2.1</span><span>Construire un réseau</span></a>
+  <a href="sae203.html" class="nav-link">
+    <span class="port-dot"></span>
+    <span class="sae-num">2.03</span>
+    <span>Django Drive Market</span>
+  </a>
+
+  <div class="sidebar-footer">IUT Colmar · RT · 2025-2026</div>
+</aside>
+
+<main class="main">
+
+  <div class="page-hero">
+    <div class="hero-eyebrow">SAE 2.1 (RT13) · Semestre 2 · Réseau d'entreprise complet</div>
+    <h1 class="hero-title">Construire un <span>réseau</span></h1>
+    <p class="hero-subtitle">
+      Déploiement d'une infrastructure réseau d'entreprise complète sous GNS3 : 3 VLANs,
+      routage inter-VLAN, protocole RIPv2, services FTP et Web, DHCP, ACL de sécurité,
+      port-security et connexion Internet via NAT.
+    </p>
+    <div class="hero-meta">
+      <span class="meta-chip"><span class="dot"></span>GNS3</span>
+      <span class="meta-chip"><span class="dot"></span>Cisco IOS · Linux</span>
+      <span class="meta-chip"><span class="dot"></span>RIPv2 · Spanning-Tree</span>
+      <span class="meta-chip"><span class="dot"></span>Travail individuel</span>
+    </div>
+  </div>
+
+  <div class="content-wrap">
+
+    <!-- AC -->
+    <div class="section">
+      <div class="section-title">Apprentissages critiques mobilisés</div>
+      <div class="ac-grid">
+        <span class="ac-badge rt1">AC11.02 · Architecture des systèmes numériques</span>
+        <span class="ac-badge rt1">AC11.03 · Configurer le réseau local</span>
+        <span class="ac-badge rt1">AC11.04 · Systèmes d'exploitation &amp; administration</span>
+        <span class="ac-badge rt1">AC11.05 · Identifier dysfonctionnements réseau</span>
+        <span class="ac-badge rt1">AC11.06 · Installer un poste client</span>
+      </div>
+    </div>
+
+    <!-- TOPOLOGIE -->
+    <div class="section">
+      <div class="section-title">Topologie du réseau déployé (AC11.03)</div>
+      
+      <!-- Si tu as une image PNG de la topologie -->
+      <div style="margin-top: 0.75rem; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border);">
+        <img src="frfrfr.png" alt="Topologie du réseau" style="width: 100%; height: auto; display: block;"/>
+        <div style="padding: 0.4rem 0.8rem; font-family: var(--font-mono); font-size: 0.6rem; color: var(--text-dim); border-top: 1px solid var(--border); text-align: center;">
+          Topologie GNS3 — 3 VLANs, 3 routeurs, 2 commutateurs, 4 serveurs Linux
+        </div>
+      </div>
+
+
+    <!-- PLAN ADRESSAGE -->
+    <div class="section">
+      <div class="section-title">Plan d'adressage VLSM (AC11.02 · AC11.03)</div>
+      <div class="section-body" style="margin-bottom:0.5rem;">
+        Réseau partagé <code>192.168.128.0/20</code> entre 32 personnes → chaque étudiant reçoit un /25.
+        Puis sous-segmentation VLSM par VLAN.
+      </div>
+      <table class="skills-table">
+        <thead>
+          <tr><th>Réseau / Usage</th><th>Masque</th><th>Adresses dispo</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>VLAN 100 – Administration</td>
+            <td><code>/29</code></td>
+            <td>4 adresses</td>
+          </tr>
+          <tr>
+            <td>VLAN 200 – Développeurs</td>
+            <td><code>/29</code></td>
+            <td>4 adresses</td>
+          </tr>
+          <tr>
+            <td>VLAN 300 – Administrateurs</td>
+            <td><code>/29</code></td>
+            <td>4 adresses</td>
+          </tr>
+          <tr>
+            <td>Partie Production (serveur)</td>
+            <td><code>/29</code></td>
+            <td>4 adresses</td>
+          </tr>
+          <tr>
+            <td>Liaisons inter-routeurs</td>
+            <td><code>/30</code></td>
+            <td>2 adresses par lien</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- CONFIGS CLÉS -->
+    <div class="section">
+      <div class="section-title">Configurations clés démontrées (AC11.03 · AC11.04)</div>
+
+      <div class="section-body" style="margin-bottom:0.5rem;"><strong style="color:var(--white)">VLANs et Spanning-Tree avec équilibrage de charge :</strong></div>
+      <div class="code-block"><span class="comment">! VLAN natif déplacé sur VLAN 999 (sécurité)</span>
+<span class="cmd">vlan</span> <span class="val">999</span>
+ <span class="cmd">name</span> Natif-Securise
+
+<span class="comment">! Trunk avec VLAN natif 999 taggé</span>
+<span class="cmd">interface</span> <span class="val">GigabitEthernet0/1</span>
+ <span class="cmd">switchport mode trunk</span>
+ <span class="cmd">switchport trunk native vlan</span> <span class="val">999</span>
+ <span class="cmd">switchport trunk allowed vlan</span> <span class="val">100,200,300,999</span>
+
+<span class="comment">! Spanning-Tree : équilibrage de charge</span>
+<span class="comment">! commutateur-fed = root pour VLAN 100</span>
+<span class="cmd">spanning-tree vlan</span> <span class="val">100</span> priority <span class="val">4096</span>
+<span class="comment">! commutateur-1 = root pour VLAN 200</span>
+<span class="cmd">spanning-tree vlan</span> <span class="val">200</span> priority <span class="val">4096</span></div>
+
+      <div class="section-body" style="margin-top:1rem;margin-bottom:0.5rem;"><strong style="color:var(--white)">Routage RIPv2 (AC11.03) :</strong></div>
+      <div class="code-block"><span class="cmd">router rip</span>
+ <span class="cmd">version 2</span>
+ <span class="cmd">no auto-summary</span>
+ <span class="cmd">network</span> <span class="val">192.168.128.0</span>
+ <span class="cmd">network</span> <span class="val">10.0.0.0</span>   <span class="comment">! Liaisons /30 inter-routeurs</span></div>
+
+      <div class="section-body" style="margin-top:1rem;margin-bottom:0.5rem;"><strong style="color:var(--white)">Port-security sur les commutateurs (AC11.05) :</strong></div>
+      <div class="code-block"><span class="cmd">interface range</span> <span class="val">Fa0/1 - 24</span>
+ <span class="cmd">switchport port-security</span>
+ <span class="cmd">switchport port-security maximum</span> <span class="val">1</span>
+ <span class="cmd">switchport port-security violation</span> <span class="val">restrict</span>
+ <span class="cmd">switchport port-security mac-address sticky</span></div>
+
+      <div class="section-body" style="margin-top:1rem;margin-bottom:0.5rem;"><strong style="color:var(--white)">ACL routeur R2 (AC11.05) :</strong></div>
+      <div class="code-block"><span class="comment">! N'autoriser que HTTP (80) + SSH (22) + rsync (873)</span>
+<span class="cmd">ip access-list extended</span> <span class="val">FILTRE_R2</span>
+ <span class="cmd">permit tcp any any eq</span> <span class="val">80</span>    <span class="comment">! HTTP</span>
+ <span class="cmd">permit tcp any any eq</span> <span class="val">22</span>    <span class="comment">! SSH</span>
+ <span class="cmd">permit tcp any any eq</span> <span class="val">873</span>   <span class="comment">! rsync</span>
+ <span class="cmd">deny ip any any</span>               <span class="comment">! Bloquer tout le reste</span>
+
+<span class="comment">! ACL routeur de bordure (R3) : ICMP + HTTP depuis Internet</span>
+<span class="cmd">ip access-list extended</span> <span class="val">FILTRE_BORDURE</span>
+ <span class="cmd">permit icmp any any</span>
+ <span class="cmd">permit tcp any any eq</span> <span class="val">80</span>
+ <span class="cmd">deny ip any any</span></div>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="section">
+      <div class="section-title">Services déployés sur les serveurs Linux (AC11.04 · AC11.06)</div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">Serveur FTP (Serveur-sauvegarde)</div>
+          <div class="card-body">
+            Installation et configuration de vsftpd. Accès anonyme autorisé.
+            Deux utilisateurs avec droits lecture/écriture : Antoine et Élise.
+            Démontre AC11.04 (administration d'un service réseau sous Linux).
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Serveur Web Apache (Serveur-dev)</div>
+          <div class="card-body">
+            Installation d'Apache2, modification de la page par défaut.
+            Déploiement vers la production via <code>rsync</code>.
+            Démontre AC11.06 (installation et configuration d'un service).
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Serveur DHCP (Serveur-dhcp)</div>
+          <div class="card-body">
+            isc-dhcp-server distribue les adresses IP pour les 3 VLANs.
+            Relayé depuis le commutateur-fed via <code>ip helper-address</code>.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Déploiement Web avec rsync</div>
+          <div class="card-body">
+            <code>rsync -avz /var/www/html/ production:/var/www/html/</code>
+            Synchronise la page du serveur dev vers le serveur de production automatiquement.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio RT – IUT Colmar</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Styles pour la présentation personnelle */
+    .profile-section {
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      transition: border-color 0.2s;
+    }
+
+    .profile-section:hover {
+      border-color: var(--cyan-dim);
+    }
+
+    .profile-avatar {
+      flex-shrink: 0;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan-dim), var(--cyan));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--bg);
+      font-family: var(--font-mono);
+      border: 3px solid var(--cyan);
+      box-shadow: 0 0 30px rgba(0,200,255,0.15);
+    }
+
+    .profile-info {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .profile-info h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.25rem;
+    }
+
+    .profile-info h2 span {
+      color: var(--cyan);
+    }
+
+    .profile-info .subtitle {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--cyan);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .profile-info .description {
+      color: var(--text-dim);
+      line-height: 1.7;
+      font-size: 0.92rem;
+      margin-bottom: 1rem;
+    }
+
+    .profile-info .description strong {
+      color: var(--white);
+    }
+
+    .profile-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .profile-tag {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      background: var(--surface2);
+      transition: all 0.2s;
+    }
+
+    .profile-tag:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .profile-tag.highlight {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(0,200,255,0.06);
+    }
+
+    .profile-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .profile-contact a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      padding: 0.3rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .profile-contact a:hover {
+      color: var(--cyan);
+      border-color: var(--cyan);
+      background: rgba(0,200,255,0.05);
+      text-decoration: none;
+    }
+
+    .profile-contact .icon {
+      font-size: 0.9rem;
+    }
+
+    /* Badge alternance */
+    .alternance-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      background: rgba(0,229,160,0.1);
+      border: 1px solid rgba(0,229,160,0.25);
+      border-radius: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--green);
+      margin-bottom: 0.75rem;
+    }
+
+    .alternance-badge .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    @media (max-width: 600px) {
+      .profile-section {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 1.5rem;
+      }
+      .profile-contact {
+        justify-content: center;
+      }
+      .profile-tags {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-label">Portfolio</div>
+    <div class="logo-name">Vincent KOCH</div>
+    <div class="logo-sub">IUT Colmar · Dép. Réseaux &amp; Télécoms</div>
+  </div>
+
+  <div class="rack-label">// Navigation</div>
+
+  <a href="index.html" class="nav-link active">
+    <span class="port-dot"></span>
+    <span>Accueil</span>
+  </a>
+
+  <div class="rack-label">// SAE · Semestre 1</div>
+
+  <a href="sae102.html" class="nav-link">
+    <span class="port-dot"></span>
+    <span class="sae-num">1.02</span>
+    <span>Réseaux informatiques</span>
+  </a>
+  <a href="sae104.html" class="nav-link">
+    <span class="port-dot"></span>
+    <span class="sae-num">1.04</span>
+    <span>Se présenter sur Internet</span>
+  </a>
+  <a href="sae105.html" class="nav-link">
+    <span class="port-dot"></span>
+    <span class="sae-num">1.05</span>
+    <span>Traiter les données</span>
+  </a>
+  <a href="sae11.html" class="nav-link">
+    <span class="port-dot"></span>
+    <span class="sae-num">1.1</span>
+    <span>Hygiène Informatique</span>
+  </a>
+
+  <div class="rack-label">// SAE · Semestre 2</div>
+
+  <a href="sae202.html" class="nav-link">
+    <span class="port-dot"></span>
+    <span class="sae-num">2.02</span>
+    <span>Web Radio</span>
+  </a>
+  <a href="sae21.html" class="nav-link">
+    <span class="port-dot"></span>
+    <span class="sae-num">2.1</span>
+    <span>Construire un réseau</span>
+  </a>
+
+  <a href="sae203.html" class="nav-link">
+    <span class="port-dot"></span>
+    <span class="sae-num">2.03</span>
+    <span>Django Drive Market</span>
+  </a>
+
+  <div class="sidebar-footer">
+    IUT Colmar · RT · 2025-2026
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- HERO -->
+  <div class="page-hero">
+    <div class="hero-eyebrow">// Portfolio de compétences</div>
+    <h1 class="hero-title">Réseaux &amp; <span>Télécommunications</span></h1>
+    <p class="hero-subtitle">
+      Ce portfolio présente l'ensemble des projets SAE réalisés au cours de ma formation BUT RT à l'IUT de Colmar.
+      Chaque projet démontre des compétences concrètes dans les domaines de l'administration réseau,
+      du développement, des télécommunications et de la sécurité informatique.
+    </p>
+    <div class="hero-meta">
+      <span class="meta-chip"><span class="dot"></span>BUT Réseaux &amp; Télécommunications</span>
+      <span class="meta-chip"><span class="dot"></span>IUT Colmar</span>
+      <span class="meta-chip"><span class="dot"></span>2025 – 2026</span>
+    </div>
+  </div>
+
+  <div class="content-wrap">
+
+    <!-- ============================================================ -->
+    <!-- 📌 PRÉSENTATION PERSONNELLE - RECHERCHE ALTERNANCE ROM        -->
+    <!-- ============================================================ -->
+    <div class="profile-section">
+      <!-- Avatar -->
+      <div class="profile-avatar">VK</div>
+
+      <!-- Infos -->
+      <div class="profile-info">
+        
+
+        <h2>Vincent <span>KOCH</span></h2>
+        <div class="subtitle">BUT Réseaux &amp; Télécommunications — 1ʳᵉ année</div>
+
+        <p class="description">
+          Étudiant en 1ʳᵉ année de <strong>BUT Réseaux &amp; Télécommunications</strong> à l'IUT de Colmar,
+          je suis activement à la recherche d'une <strong>alternance en ROM (Réseau Opérateur Multimédia)</strong>
+          pour ma 2ᵉ année. Passionné par les infrastructures réseau, les télécoms et les technologies
+          multimédia, je souhaite mettre mes compétences au service d'une entreprise dynamique tout en
+          poursuivant ma formation en alternance.
+        </p>
+
+        <!-- Tags / Compétences clés -->
+        <div class="profile-tags">
+          <span class="profile-tag highlight"> Réseaux (Cisco, GNS3)</span>
+          <span class="profile-tag highlight"> Télécommunications</span>
+          <span class="profile-tag highlight"> Web (HTML, CSS, Django)</span>
+          <span class="profile-tag"> Python</span>
+          <span class="profile-tag"> IoT (ESP32, MQTT)</span>
+          <span class="profile-tag"> Linux</span>
+          <span class="profile-tag"> Cybersécurité</span>
+        </div>
+
+        <!-- Contact -->
+        <div class="profile-contact">
+          <a href="mailto:vincent.koch@etu.uha.fr">
+            <span class="icon">✉️</span> vincent.koch@uha.fr
+          </a>
+          <a href="tel:+33612345678">
+            <span class="icon">📱</span> 07 50 08 32 66
+          </a>
+          <a href="CV_Vincent_Koch.pdf" target="_blank">
+            <span class="icon">📄</span> Télécharger mon CV
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- AC OVERVIEW -->
+    <div class="section">
+      <div class="section-title">Apprentissages critiques couverts</div>
+      <div class="section-body" style="margin-bottom:1rem;">
+        Les SAE de ce portfolio mobilisent les apprentissages critiques des trois grandes compétences du BUT RT.
+      </div>
+      <div class="ac-grid">
+        <span class="ac-badge rt1">AC11.01 · Électricité &amp; équipements</span>
+        <span class="ac-badge rt1">AC11.02 · Systèmes numériques &amp; codage</span>
+        <span class="ac-badge rt1">AC11.03 · Réseau local</span>
+        <span class="ac-badge rt1">AC11.04 · Systèmes d'exploitation</span>
+        <span class="ac-badge rt1">AC11.05 · Dysfonctionnements réseau</span>
+        <span class="ac-badge rt1">AC11.06 · Poste client</span>
+        <span class="ac-badge rt2">AC12.01 · Signaux</span>
+        <span class="ac-badge rt2">AC12.02 · Transmissions</span>
+        <span class="ac-badge rt2">AC12.03 · Supports de transmission</span>
+        <span class="ac-badge rt2">AC12.04 · ToIP</span>
+        <span class="ac-badge rt2">AC12.05 · Communication</span>
+        <span class="ac-badge rt3">AC13.01 · Outils informatiques</span>
+        <span class="ac-badge rt3">AC13.02 · Lire &amp; modifier un programme</span>
+        <span class="ac-badge rt3">AC13.03 · Algorithmique &amp; langages</span>
+        <span class="ac-badge rt3">AC13.04 · Architecture Web</span>
+        <span class="ac-badge rt3">AC13.05 · Gestion de données</span>
+        <span class="ac-badge rt3">AC13.06 · Travail collaboratif</span>
+      </div>
+    </div>
+
+    <!-- SAE CARDS -->
+    <div class="section">
+      <div class="section-title">Projets SAE</div>
+      <div class="sae-grid">
+
+        <a href="sae102.html" style="text-decoration:none;">
+          <div class="sae-card">
+            <div class="sae-card-num">SAE 1.02 · Semestre 1</div>
+            <div class="sae-card-title">S'initier aux réseaux informatiques</div>
+            <div class="sae-card-desc">
+              Mise en place d'une infrastructure réseau complète avec VLANs, routage inter-VLAN (Router-on-a-Stick),
+              serveur DHCP Linux et protocole VTP sur simulateur EVE-NG.
+            </div>
+            <div class="ac-grid" style="margin-bottom:0.75rem;">
+              <span class="ac-badge rt1">AC11.02</span>
+              <span class="ac-badge rt1">AC11.03</span>
+              <span class="ac-badge rt1">AC11.04</span>
+              <span class="ac-badge rt1">AC11.05</span>
+            </div>
+            <span class="sae-card-link">Voir le détail</span>
+          </div>
+        </a>
+
+        <a href="sae104.html" style="text-decoration:none;">
+          <div class="sae-card">
+            <div class="sae-card-num">SAE 1.04 · Semestre 1</div>
+            <div class="sae-card-title">Se présenter sur Internet</div>
+            <div class="sae-card-desc">
+              Création d'un site web de CV multi-pages en HTML et CSS avec Flexbox, ancres inter-pages,
+              mise en page responsive et un seul fichier CSS partagé.
+            </div>
+            <div class="ac-grid" style="margin-bottom:0.75rem;">
+              <span class="ac-badge rt3">AC13.01</span>
+              <span class="ac-badge rt3">AC13.04</span>
+              <span class="ac-badge rt2">AC12.05</span>
+            </div>
+            <span class="sae-card-link">Voir le détail</span>
+          </div>
+        </a>
+
+        <a href="sae105.html" style="text-decoration:none;">
+          <div class="sae-card">
+            <div class="sae-card-num">SAE 1.05 · Semestre 1</div>
+            <div class="sae-card-title">Traiter les données</div>
+            <div class="sae-card-desc">
+              Développement d'un outil de reporting Python/PyQt5 pour localiser les gros fichiers disque,
+              avec interface graphique camembert, légendes interactives et script PowerShell de suppression.
+            </div>
+            <div class="ac-grid" style="margin-bottom:0.75rem;">
+              <span class="ac-badge rt3">AC13.01</span>
+              <span class="ac-badge rt3">AC13.02</span>
+              <span class="ac-badge rt3">AC13.03</span>
+              <span class="ac-badge rt3">AC13.05</span>
+            </div>
+            <span class="sae-card-link">Voir le détail</span>
+          </div>
+        </a>
+
+        <a href="sae11.html" style="text-decoration:none;">
+          <div class="sae-card">
+            <div class="sae-card-num">SAE 1.1 · Semestre 1</div>
+            <div class="sae-card-title">Hygiène Informatique</div>
+            <div class="sae-card-desc">
+              Sensibilisation aux risques cyber : malwares, ingénierie sociale, authentification sécurisée,
+              RGPD et bonnes pratiques. Exposé + vidéo de vulgarisation.
+            </div>
+            <div class="ac-grid" style="margin-bottom:0.75rem;">
+              <span class="ac-badge rt1">AC11.02</span>
+              <span class="ac-badge rt1">AC11.04</span>
+              <span class="ac-badge rt1">AC11.05</span>
+            </div>
+            <span class="sae-card-link">Voir le détail</span>
+          </div>
+        </a>
+
+        <a href="sae202.html" style="text-decoration:none;">
+          <div class="sae-card">
+            <div class="sae-card-num">SAE 2.02 · Semestre 2</div>
+            <div class="sae-card-title">Projet Web Radio</div>
+            <div class="sae-card-desc">
+              Conception d'une web radio portable avec ESP32 + VS1053, protocole MQTT pour pilotage
+              smartphone, gestion WiFi dynamique et interface Android IoT MQTT Panel.
+            </div>
+            <div class="ac-grid" style="margin-bottom:0.75rem;">
+              <span class="ac-badge rt2">AC12.01</span>
+              <span class="ac-badge rt2">AC12.02</span>
+              <span class="ac-badge rt2">AC12.03</span>
+              <span class="ac-badge rt3">AC13.02</span>
+            </div>
+            <span class="sae-card-link">Voir le détail</span>
+          </div>
+        </a>
+
+        <a href="sae21.html" style="text-decoration:none;">
+          <div class="sae-card">
+            <div class="sae-card-num">SAE 2.1 · Semestre 2</div>
+            <div class="sae-card-title">Construire un réseau</div>
+            <div class="sae-card-desc">
+              Infrastructure réseau complète sous GNS3 : VLANs, routage RIPv2, services FTP/Web/DHCP,
+              ACL de sécurité, port-security et accès Internet via NAT.
+            </div>
+            <div class="ac-grid" style="margin-bottom:0.75rem;">
+              <span class="ac-badge rt1">AC11.03</span>
+              <span class="ac-badge rt1">AC11.04</span>
+              <span class="ac-badge rt1">AC11.05</span>
+              <span class="ac-badge rt1">AC11.06</span>
+            </div>
+            <span class="sae-card-link">Voir le détail</span>
+          </div>
+        </a>
+
+        <a href="sae203.html" style="text-decoration:none;">
+          <div class="sae-card">
+            <div class="sae-card-num">SAE 2.03 · Semestre 2</div>
+            <div class="sae-card-title">Django Drive Market</div>
+            <div class="sae-card-desc">
+              Application web full-stack Django pour un service de drive alimentaire.
+              CRUD complet, import CSV, fiche de commande imprimable et déploiement sur VM Linux.
+            </div>
+            <div class="ac-grid" style="margin-bottom:0.75rem;">
+              <span class="ac-badge rt3">AC13.01</span>
+              <span class="ac-badge rt3">AC13.02</span>
+              <span class="ac-badge rt3">AC13.03</span>
+              <span class="ac-badge rt3">AC13.04</span>
+              <span class="ac-badge rt3">AC13.05</span>
+              <span class="ac-badge rt3">AC13.06</span>
+            </div>
+            <span class="sae-card-link">Voir le détail</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+  </div><!-- /content-wrap -->
+</main>
+
+</body>
+</html>

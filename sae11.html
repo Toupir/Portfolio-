@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAE 1.1 – Hygiène Informatique</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Styles additionnels pour la vidéo */
+    .video-wrapper {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-top: 1rem;
+    }
+
+    .video-wrapper video {
+      width: 100%;
+      display: block;
+      background: #000;
+    }
+
+    .video-caption {
+      padding: 0.75rem 1.25rem;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .video-caption .video-label {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+
+    .video-caption .video-duration {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-dim);
+    }
+
+    /* Fallback pour les navigateurs qui ne supportent pas la balise video */
+    .video-fallback {
+      padding: 2rem 1.25rem;
+      text-align: center;
+      color: var(--text-dim);
+      background: var(--surface2);
+    }
+
+    .video-fallback a {
+      color: var(--cyan);
+    }
+  </style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-label">Portfolio</div>
+    <div class="logo-name">Étudiant RT</div>
+    <div class="logo-sub">IUT Colmar · Dép. Réseaux &amp; Télécoms</div>
+  </div>
+  <div class="rack-label">// Navigation</div>
+  <a href="index.html" class="nav-link"><span class="port-dot"></span><span>Accueil</span></a>
+  <div class="rack-label">// SAE · Semestre 1</div>
+  <a href="sae102.html" class="nav-link"><span class="port-dot"></span><span class="sae-num">1.02</span><span>Réseaux informatiques</span></a>
+  <a href="sae104.html" class="nav-link"><span class="port-dot"></span><span class="sae-num">1.04</span><span>Se présenter sur Internet</span></a>
+  <a href="sae105.html" class="nav-link"><span class="port-dot"></span><span class="sae-num">1.05</span><span>Traiter les données</span></a>
+  <a href="sae11.html" class="nav-link active"><span class="port-dot"></span><span class="sae-num">1.1</span><span>Hygiène Informatique</span></a>
+  <div class="rack-label">// SAE · Semestre 2</div>
+  <a href="sae202.html" class="nav-link"><span class="port-dot"></span><span class="sae-num">2.02</span><span>Web Radio</span></a>
+  <a href="sae21.html" class="nav-link"><span class="port-dot"></span><span class="sae-num">2.1</span><span>Construire un réseau</span></a>
+  <a href="sae203.html" class="nav-link">
+    <span class="port-dot"></span>
+    <span class="sae-num">2.03</span>
+    <span>Django Drive Market</span>
+  </a>
+
+  <div class="sidebar-footer">IUT Colmar · RT · 2025-2026</div>
+</aside>
+
+<main class="main">
+
+  <div class="page-hero">
+    <div class="hero-eyebrow">SAE 1.1 · Semestre 1 · Cybersécurité &amp; sensibilisation</div>
+    <h1 class="hero-title">Hygiène <span>Informatique</span></h1>
+    <p class="hero-subtitle">
+      Projet de sensibilisation aux risques numériques : identification des menaces,
+      bonnes pratiques de protection, authentification sécurisée et réglementations.
+      Livrable : exposé de 10 min + vidéo sur un sujet aux choix en lien avec hygiène Informatique de 3 min.
+    </p>
+    <div class="hero-meta">
+      <span class="meta-chip"><span class="dot"></span>Exposé 10 min</span>
+      <span class="meta-chip"><span class="dot"></span>Vidéo 3 min</span>
+      <span class="meta-chip"><span class="dot"></span>Groupe de 2-3 étudiants</span>
+    </div>
+  </div>
+
+  <div class="content-wrap">
+
+    <!-- VIDÉO -->
+    <div class="section">
+      <div class="section-title">Vidéo sur les Backdoors</div>
+      <div class="section-body">
+        <p style="margin-bottom: 0.5rem;">
+          Voici la vidéo de 3 minutes réalisée dans le cadre de la SAE 1.1 pour mettre en avant les Backdoors
+          les bonnes pratiques d'hygiène informatique.
+        </p>
+
+        <div class="video-wrapper">
+          <video controls preload="metadata" poster="miniature.jpg">
+            <!-- FORMAT PRINCIPAL (MP4) — change le nom du fichier ici -->
+            <source src="Video Lorenz.mp4" type="video/mp4">
+
+            <!-- FORMATS ALTERNATIFS (optionnels) — décommente si besoin -->
+            <!-- <source src="ma-video.webm" type="video/webm"> -->
+            <!-- <source src="ma-video.ogg" type="video/ogg"> -->
+
+            <!-- Message de fallback si la vidéo ne peut pas être lue -->
+            <p class="video-fallback">
+              ⚡ Votre navigateur ne supporte pas la lecture vidéo.<br>
+              <a href="ma-video.mp4" download>Télécharger la vidéo</a>
+            </p>
+          </video>
+
+          <div class="video-caption">
+            <span class="video-label"> SAE 1.1 · Hygiène Informatique</span>
+            <span class="video-duration"> Durée : 3 min</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AC -->
+    <div class="section">
+      <div class="section-title">Apprentissages critiques mobilisés</div>
+      <div class="ac-grid">
+        <span class="ac-badge rt1">AC11.02 · Architecture des systèmes numériques</span>
+        <span class="ac-badge rt1">AC11.04 · Principes des systèmes d'exploitation</span>
+        <span class="ac-badge rt1">AC11.05 · Identifier dysfonctionnements réseau</span>
+      </div>
+    </div>
+
+    <!-- CONTEXTE -->
+    <div class="section">
+      <div class="section-title">Contexte et objectif</div>
+      <div class="section-body">
+        L'hygiène informatique est à la cybersécurité ce que le code de la route est à la conduite :
+        un ensemble de règles permettant de <strong style="color:var(--white)">se protéger</strong>
+        et de <strong style="color:var(--white)">protéger les autres</strong>.
+        Ce projet vise à comprendre les risques de l'environnement numérique (AC11.02)
+        et à acquérir les réflexes d'un utilisateur responsable (AC11.04, AC11.05).
+      </div>
+    </div>
+
+  </div>
+</main>
+</body>
+</html>

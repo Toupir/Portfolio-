@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAE 1.04 – Se présenter sur Internet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-label">Portfolio</div>
+    <div class="logo-name">Étudiant RT</div>
+    <div class="logo-sub">IUT Colmar · Dép. Réseaux &amp; Télécoms</div>
+  </div>
+  <div class="rack-label">// Navigation</div>
+  <a href="index.html" class="nav-link"><span class="port-dot"></span><span>Accueil</span></a>
+  <div class="rack-label">// SAE · Semestre 1</div>
+  <a href="sae102.html" class="nav-link"><span class="port-dot"></span><span class="sae-num">1.02</span><span>Réseaux informatiques</span></a>
+  <a href="sae104.html" class="nav-link active"><span class="port-dot"></span><span class="sae-num">1.04</span><span>Se présenter sur Internet</span></a>
+  <a href="sae105.html" class="nav-link"><span class="port-dot"></span><span class="sae-num">1.05</span><span>Traiter les données</span></a>
+  <a href="sae11.html" class="nav-link"><span class="port-dot"></span><span class="sae-num">1.1</span><span>Hygiène Informatique</span></a>
+  <div class="rack-label">// SAE · Semestre 2</div>
+  <a href="sae202.html" class="nav-link"><span class="port-dot"></span><span class="sae-num">2.02</span><span>Web Radio</span></a>
+  <a href="sae21.html" class="nav-link"><span class="port-dot"></span><span class="sae-num">2.1</span><span>Construire un réseau</span></a>
+  <a href="sae203.html" class="nav-link">
+    <span class="port-dot"></span>
+    <span class="sae-num">2.03</span>
+    <span>Django Drive Market</span>
+  </a>
+
+  <div class="sidebar-footer">IUT Colmar · RT · 2025-2026</div>
+</aside>
+
+<main class="main">
+
+  <div class="page-hero">
+    <div class="hero-eyebrow">SAE 1.04 · Semestre 1 · Développement Web</div>
+    <h1 class="hero-title">Se présenter <span>sur Internet</span></h1>
+    <p class="hero-subtitle">
+      Création d'un site web de Curriculum Vitae multi-pages en HTML5 et CSS3 pur.
+      Une page principale avec sections structurées, Flexbox, et au minimum deux pages
+      détail reliées par ancres internes et liens locaux.
+    </p>
+    <div class="hero-meta">
+      <span class="meta-chip"><span class="dot"></span>HTML5 · CSS3</span>
+      <span class="meta-chip"><span class="dot"></span>Flexbox</span>
+      <span class="meta-chip"><span class="dot"></span>Ancres &amp; liens locaux</span>
+      <span class="meta-chip"><span class="dot"></span>codepen.io</span>
+    </div>
+  </div>
+
+  <div class="content-wrap">
+
+    <!-- AC -->
+    <div class="section">
+      <div class="section-title">Apprentissages critiques mobilisés</div>
+      <div class="ac-grid">
+        <span class="ac-badge rt3">AC13.01 · Utiliser un système informatique et ses outils</span>
+        <span class="ac-badge rt3">AC13.04 · Architecture et technologies d'un site Web</span>
+        <span class="ac-badge rt2">AC12.05 · Communiquer et adapter son discours</span>
+      </div>
+    </div>
+
+    <!-- OBJECTIF -->
+    <div class="section">
+      <div class="section-title">Objectif du projet</div>
+      <div class="section-body">
+        Concevoir un site web de CV qui présente mes informations personnelles, ma formation,
+        mes diplômes, mes expériences professionnelles, mes compétences (RT, techniques, humaines)
+        et mes hobbies. Le site est composé d'une page principale <code>index.html</code>
+        et d'au minimum deux pages détail, toutes stylisées avec un seul fichier <code>style.css</code>.
+        Cela démontre la compétence <strong style="color:var(--cyan)">AC13.04</strong> : comprendre et appliquer
+        l'architecture d'un site web avec des technologies front-end standardisées.
+      </div>
+    </div>
+
+    
+
+    <div class="section">
+      <div class="section-title">Site web personnel — SAE 1.04</div>
+      <div class="section-body" style="margin-bottom:0;">
+        La SAE 1.04 m'a amené à créer mon CV en ligne en HTML/CSS. Vous pouvez le consulter directement ici :
+      </div>
+      <a href="cv/index.html" class="site-link-card">
+        <div class="site-link-icon">🌐</div>
+        <div class="site-link-text">
+          <div class="site-link-title">Koch Vincent — CV en ligne</div>
+          <div class="site-link-sub">Site HTML/CSS multi-pages · Étudiant BUT RT · IUT Colmar</div>
+        </div>
+        <div class="site-link-arrow">→</div>
+      </a>
+    </div>
+
+    <!-- NOTE CODEPEN -->
+    <div class="section">
+      <div class="section-title">Note technique – codepen.io</div>
+      <div class="section-body">
+        Le développement a utilisé codepen.io (version gratuite). Pour les liens inter-pages,
+        j'ai utilisé les URLs complètes des pens avec le paramètre <code>target="blank"</code>
+        pour éviter l'imbrication. Lors de l'export final, tous les fichiers ont été renommés
+        (<code>index.html</code>, <code>formation.html</code>, etc.) et les <code>href</code>
+        mis à jour pour utiliser des chemins locaux. 
+    </div>
+
+  </div>
+</main>
+</body>
+</html>

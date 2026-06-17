@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAE 2.02 – Web Radio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-label">Portfolio</div>
+    <div class="logo-name">Étudiant RT</div>
+    <div class="logo-sub">IUT Colmar · Dép. Réseaux &amp; Télécoms</div>
+  </div>
+  <div class="rack-label">// Navigation</div>
+  <a href="index.html" class="nav-link"><span class="port-dot"></span><span>Accueil</span></a>
+  <div class="rack-label">// SAE · Semestre 1</div>
+  <a href="sae102.html" class="nav-link"><span class="port-dot"></span><span class="sae-num">1.02</span><span>Réseaux informatiques</span></a>
+  <a href="sae104.html" class="nav-link"><span class="port-dot"></span><span class="sae-num">1.04</span><span>Se présenter sur Internet</span></a>
+  <a href="sae105.html" class="nav-link"><span class="port-dot"></span><span class="sae-num">1.05</span><span>Traiter les données</span></a>
+  <a href="sae11.html" class="nav-link"><span class="port-dot"></span><span class="sae-num">1.1</span><span>Hygiène Informatique</span></a>
+  <div class="rack-label">// SAE · Semestre 2</div>
+  <a href="sae202.html" class="nav-link active"><span class="port-dot"></span><span class="sae-num">2.02</span><span>Web Radio</span></a>
+  <a href="sae21.html" class="nav-link"><span class="port-dot"></span><span class="sae-num">2.1</span><span>Construire un réseau</span></a>
+  <a href="sae203.html" class="nav-link">
+    <span class="port-dot"></span>
+    <span class="sae-num">2.03</span>
+    <span>Django Drive Market</span>
+  </a>
+
+  <div class="sidebar-footer">IUT Colmar · RT · 2025-2026</div>
+</aside>
+
+<main class="main">
+
+  <div class="page-hero">
+    <div class="hero-eyebrow">SAE 2.02 · Semestre 2 · Électronique &amp; IoT</div>
+    <h1 class="hero-title">Web Radio <span>Portable</span></h1>
+    <p class="hero-subtitle">
+      Conception d'une web radio stéréo portable basée sur un ESP32 (Adafruit HUZZAH32) et le CoDec VS1053.
+      Lecture de flux MP3/AAC depuis Internet, contrôle du volume/tonalité/spatialisation,
+      et pilotage à distance via MQTT depuis smartphone Android.
+    </p>
+    <div class="hero-meta">
+      <span class="meta-chip"><span class="dot"></span>ESP32 · Arduino IDE</span>
+      <span class="meta-chip"><span class="dot"></span>VS1053 · SPI</span>
+      <span class="meta-chip"><span class="dot"></span>MQTT · WiFi</span>
+      <span class="meta-chip"><span class="dot"></span>22 heures de projet</span>
+    </div>
+  </div>
+
+  <div class="content-wrap">
+
+    <!-- AC -->
+    <div class="section">
+      <div class="section-title">Apprentissages critiques mobilisés</div>
+      <div class="ac-grid">
+        <span class="ac-badge rt2">AC12.01 · Mesurer et analyser les signaux</span>
+        <span class="ac-badge rt2">AC12.02 · Systèmes de transmissions élémentaires</span>
+        <span class="ac-badge rt2">AC12.03 · Déployer des supports de transmission</span>
+        <span class="ac-badge rt3">AC13.02 · Lire, exécuter, corriger un programme</span>
+        <span class="ac-badge rt1">AC11.02 · Architecture des systèmes numériques</span>
+      </div>
+    </div>
+
+    <!-- MATÉRIEL -->
+    <!-- MATÉRIEL -->
+<div class="section">
+  <div class="section-title">Architecture matérielle (AC12.02 · AC11.02)</div>
+  <div class="section-body" style="margin-bottom:0.75rem;">
+    Deux cartes Adafruit empilées communiquent via le bus SPI. La carte music maker intègre le VS1053
+    pour le décodage audio matériel MP3/AAC. Démontre la compréhension des systèmes numériques (AC11.02)
+    et des systèmes de transmission (AC12.02) ICI nous avons le resulstat du MQTT sur le telephone avec toute les options demander lors de notre projet.
+  </div>
+
+  <!-- Images de l'application MQTT -->
+  <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center; margin-top: 1rem;">
+    
+    <!-- Image 1 -->
+    <div style="flex: 1 1 300px; max-width: 400px; min-width: 250px; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;">
+      <img 
+        src="Screenshot_2026-04-16-16-21-47-671_snr.lab.iotmqttpanel.prod.jpg" 
+        alt="Interface MQTT Panel - Contrôle de la web radio"
+        style="width: 100%; height: auto; display: block;"
+      />
+      <div style="padding: 0.5rem 0.8rem; font-family: var(--font-mono); font-size: 0.6rem; color: var(--text-dim); border-top: 1px solid var(--border); text-align: center;">
+        📱 IoT MQTT Panel — Contrôle de la web radio
+      </div>
+    </div>
+
+    <!-- Image 2 -->
+    <div style="flex: 1 1 300px; max-width: 400px; min-width: 250px; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;">
+      <img 
+        src="Screenshot_2026-04-16-16-21-49-723_snr.lab.iotmqttpanel.prod.jpg" 
+        alt="Interface MQTT Panel - Sliders et boutons"
+        style="width: 100%; height: auto; display: block;"
+      />
+      <div style="padding: 0.5rem 0.8rem; font-family: var(--font-mono); font-size: 0.6rem; color: var(--text-dim); border-top: 1px solid var(--border); text-align: center;">
+        📱 IoT MQTT Panel — Sliders et boutons de contrôle
+      </div>
+    </div>
+
+  </div>
+</div>
+
+          <!-- Internet -->
+          <ellipse cx="80" cy="80" rx="50" ry="30" fill="none" stroke="#007BA8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <text x="80" y="76" fill="#007BA8" font-family="JetBrains Mono,monospace" font-size="8" text-anchor="middle">Internet</text>
+          <text x="80" y="89" fill="#3D4A5C" font-family="JetBrains Mono,monospace" font-size="7" text-anchor="middle">Radio streams</text>
+          <text x="80" y="100" fill="#3D4A5C" font-family="JetBrains Mono,monospace" font-size="7" text-anchor="middle">MP3 / AAC</text>
+
+          <!-- WiFi -->
+          <text x="170" y="74" fill="#00C8FF" font-family="JetBrains Mono,monospace" font-size="10">≋</text>
+          <text x="162" y="88" fill="#8A9BBC" font-family="JetBrains Mono,monospace" font-size="7">WiFi 2.4GHz</text>
+          <line x1="130" y1="80" x2="195" y2="80" stroke="#007BA8" stroke-width="1.5" stroke-dasharray="3,2"/>
+
+          <!-- ESP32 -->
+          <rect x="195" y="50" width="130" height="90" rx="6" fill="#1A2438" stroke="#00C8FF" stroke-width="1.5"/>
+          <text x="260" y="72" fill="#00C8FF" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">ESP32</text>
+          <text x="260" y="87" fill="#8A9BBC" font-family="JetBrains Mono,monospace" font-size="7" text-anchor="middle">HUZZAH32 Feather</text>
+          <text x="260" y="100" fill="#3D4A5C" font-family="JetBrains Mono,monospace" font-size="7" text-anchor="middle">WiFi intégré</text>
+          <text x="260" y="113" fill="#3D4A5C" font-family="JetBrains Mono,monospace" font-size="7" text-anchor="middle">Arduino IDE</text>
+          <text x="260" y="130" fill="#007BA8" font-family="JetBrains Mono,monospace" font-size="7" text-anchor="middle">Product ID: 3619</text>
+
+          <!-- SPI Bus -->
+          <line x1="325" y1="95" x2="370" y2="95" stroke="#00E5A0" stroke-width="2"/>
+          <text x="340" y="88" fill="#00E5A0" font-family="JetBrains Mono,monospace" font-size="7">SPI</text>
+          <text x="330" y="108" fill="#3D4A5C" font-family="JetBrains Mono,monospace" font-size="6">MISO/MOSI/SCK</text>
+          <text x="330" y="118" fill="#3D4A5C" font-family="JetBrains Mono,monospace" font-size="6">MP3CS/XDCS/DREQ</text>
+
+          <!-- VS1053 -->
+          <rect x="370" y="50" width="130" height="90" rx="6" fill="#1A2438" stroke="#FF8C42" stroke-width="1.5"/>
+          <text x="435" y="72" fill="#FF8C42" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">VS1053</text>
+          <text x="435" y="87" fill="#8A9BBC" font-family="JetBrains Mono,monospace" font-size="7" text-anchor="middle">Music Maker Wing</text>
+          <text x="435" y="100" fill="#3D4A5C" font-family="JetBrains Mono,monospace" font-size="7" text-anchor="middle">CoDec MP3/AAC</text>
+          <text x="435" y="113" fill="#3D4A5C" font-family="JetBrains Mono,monospace" font-size="7" text-anchor="middle">DAC Stéréo</text>
+          <text x="435" y="128" fill="#007BA8" font-family="JetBrains Mono,monospace" font-size="7" text-anchor="middle">Bibliothèque Baldram</text>
+
+          <!-- Casque -->
+          <rect x="520" y="68" width="80" height="56" rx="5" fill="#1A2438" stroke="#3D4A5C" stroke-width="1"/>
+          <text x="560" y="90" fill="#8A9BBC" font-family="JetBrains Mono,monospace" font-size="8" text-anchor="middle">🎧 Casque</text>
+          <text x="560" y="105" fill="#3D4A5C" font-family="JetBrains Mono,monospace" font-size="7" text-anchor="middle">Stéréo L/R</text>
+          <text x="560" y="118" fill="#3D4A5C" font-family="JetBrains Mono,monospace" font-size="7" text-anchor="middle">3.5mm jack</text>
+          <line x1="500" y1="95" x2="520" y2="95" stroke="#3D4A5C" stroke-width="1.5"/>
+
+          <!-- MQTT -->
+          <rect x="80" y="190" width="130" height="70" rx="6" fill="#1A2438" stroke="#00E5A0" stroke-width="1"/>
+          <text x="145" y="212" fill="#00E5A0" font-family="JetBrains Mono,monospace" font-size="8" text-anchor="middle">📱 Smartphone</text>
+          <text x="145" y="228" fill="#8A9BBC" font-family="JetBrains Mono,monospace" font-size="7" text-anchor="middle">IoT MQTT Panel</text>
+          <text x="145" y="243" fill="#3D4A5C" font-family="JetBrains Mono,monospace" font-size="7" text-anchor="middle">Volume / Chaîne</text>
+          <text x="145" y="255" fill="#3D4A5C" font-family="JetBrains Mono,monospace" font-size="7" text-anchor="middle">Tonalité / Spatial.</text>
+
+          <!-- MQTT broker -->
+          <rect x="260" y="205" width="100" height="40" rx="5" fill="#1A2438" stroke="#00E5A0" stroke-width="1" stroke-dasharray="3,2"/>
+          <text x="310" y="223" fill="#00E5A0" font-family="JetBrains Mono,monospace" font-size="7" text-anchor="middle">Broker MQTT</text>
+          <text x="310" y="238" fill="#3D4A5C" font-family="JetBrains Mono,monospace" font-size="7" text-anchor="middle">Public (Internet)</text>
+
+          <line x1="210" y1="225" x2="260" y2="225" stroke="#00E5A0" stroke-width="1" stroke-dasharray="3,2"/>
+          <line x1="360" y1="225" x2="400" y2="160" stroke="#00E5A0" stroke-width="1" stroke-dasharray="3,2"/>
+          <text x="370" y="198" fill="#00E5A0" font-family="JetBrains Mono,monospace" font-size="7">MQTT</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- SPI TABLE -->
+    <div class="section">
+      <div class="section-title">Bus SPI – correspondance des broches (AC12.03)</div>
+      <div class="section-body" style="margin-bottom:0.5rem;">
+        Identification des connexions physiques entre les deux cartes empilées.
+        Démontre la compétence <strong style="color:var(--cyan)">AC12.03</strong> (déployer des supports de transmission)
+        et la maîtrise du protocole SPI (<strong style="color:var(--cyan)">AC12.02</strong>).
+      </div>
+      <table class="skills-table">
+        <thead>
+          <tr><th>Signal VS1053</th><th>Broche HUZZAH32</th><th>Rôle</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>MISO</code></td><td>GPIO 19</td><td>Données Maître-Entrée Esclave-Sortie</td></tr>
+          <tr><td><code>MOSI</code></td><td>GPIO 18</td><td>Données Maître-Sortie Esclave-Entrée</td></tr>
+          <tr><td><code>SCK</code></td><td>GPIO 5</td><td>Horloge synchronisation</td></tr>
+          <tr><td><code>MP3CS</code></td><td>GPIO 32</td><td>Chip Select données audio (SDI)</td></tr>
+          <tr><td><code>DREQ</code></td><td>GPIO 15</td><td>Data REQuest – buffer prêt</td></tr>
+          <tr><td><code>XDCS</code></td><td>GPIO 33</td><td>Chip Select contrôle (SCI)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+
+    <!-- MQTT -->
+    <div class="section">
+      <div class="section-title">Protocole MQTT (AC12.02 · AC11.02)</div>
+      <div class="section-body" style="margin-bottom:0.5rem;">
+        MQTT (Message Queuing Telemetry Transport) est un protocole pub/sub léger pour l'IoT.
+        Son principe est compris et mis en œuvre dans ce projet.
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">Principe pub/sub</div>
+          <div class="card-body">
+            Un broker central reçoit les messages publiés sur des <em>topics</em> et les redistribue
+            aux abonnés. L'ESP32 est abonné aux topics volume, chaîne, etc.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Bibliothèque PubSubClient</div>
+          <div class="card-body">
+            Installée depuis l'IDE Arduino. Modification du code d'exemple
+            <code>mqtt_esp8266</code> : remplacement de la lib WiFi ESP8266 par WiFi.h (ESP32),
+            correction du format <code>%d</code>.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Application Android</div>
+          <div class="card-body">
+            IoT MQTT Panel : sliders volume/balance, boutons CHAINE+/-, tonalité basses/aigus,
+            spatialisation ON/OFF, affichage dynamique de la station courante.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+</body>
+</html>

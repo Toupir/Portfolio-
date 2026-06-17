@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAE 2.03 – Django Drive Market</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Styles pour l'architecture */
+    .archi-container {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-top: 0.75rem;
+      overflow-x: auto;
+    }
+    .archi-container svg {
+      width: 100%;
+      height: auto;
+      min-width: 650px;
+      display: block;
+    }
+    .archi-caption {
+      padding: 0.6rem 0.8rem 0.3rem;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--text-dim);
+      text-align: center;
+      border-top: 1px solid var(--border);
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+    }
+
+    /* Styles pour le schéma de la base de données */
+    .schema-container {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-top: 0.75rem;
+      overflow-x: auto;
+    }
+    .schema-container svg {
+      width: 100%;
+      height: auto;
+      min-width: 550px;
+      display: block;
+    }
+    .schema-caption {
+      padding: 0.6rem 0.8rem 0.3rem;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--text-dim);
+      text-align: center;
+      border-top: 1px solid var(--border);
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+    }
+
+    /* Tables dans le schéma */
+    .schema-table {
+      fill: #111827;
+      stroke: #1E2D45;
+      stroke-width: 1;
+      rx: 5;
+    }
+    .schema-table-header {
+      fill: #1A2438;
+      stroke: #1E2D45;
+      stroke-width: 1;
+      rx: 5;
+    }
+    .schema-table-title {
+      fill: #00C8FF;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      text-anchor: middle;
+      font-weight: bold;
+    }
+    .schema-field {
+      fill: #8A9BBC;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7px;
+    }
+    .schema-field-pk {
+      fill: #00E5A0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7px;
+    }
+    .schema-field-fk {
+      fill: #FF8C42;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7px;
+    }
+    .schema-relation {
+      stroke: #00C8FF;
+      stroke-width: 1;
+      stroke-dasharray: 4,3;
+    }
+  </style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-label">Portfolio</div>
+    <div class="logo-name">Étudiant RT</div>
+    <div class="logo-sub">IUT Colmar · Dép. Réseaux &amp; Télécoms</div>
+  </div>
+  <div class="rack-label">// Navigation</div>
+  <a href="index.html" class="nav-link"><span class="port-dot"></span><span>Accueil</span></a>
+  <div class="rack-label">// SAE · Semestre 1</div>
+  <a href="sae102.html" class="nav-link"><span class="port-dot"></span><span class="sae-num">1.02</span><span>Réseaux informatiques</span></a>
+  <a href="sae104.html" class="nav-link"><span class="port-dot"></span><span class="sae-num">1.04</span><span>Se présenter sur Internet</span></a>
+  <a href="sae105.html" class="nav-link"><span class="port-dot"></span><span class="sae-num">1.05</span><span>Traiter les données</span></a>
+  <a href="sae11.html"  class="nav-link"><span class="port-dot"></span><span class="sae-num">1.1</span><span>Hygiène Informatique</span></a>
+  <div class="rack-label">// SAE · Semestre 2</div>
+  <a href="sae202.html"  class="nav-link"><span class="port-dot"></span><span class="sae-num">2.02</span><span>Web Radio</span></a>
+  <a href="sae21.html"   class="nav-link"><span class="port-dot"></span><span class="sae-num">2.1</span><span>Construire un réseau</span></a>
+  <a href="sae203.html"  class="nav-link active"><span class="port-dot"></span><span class="sae-num">2.03</span><span>Django Drive Market</span></a>
+  <div class="sidebar-footer">IUT Colmar · RT · 2025-2026</div>
+</aside>
+
+<main class="main">
+
+  <div class="page-hero">
+    <div class="hero-eyebrow">SAE 2.03 (RT3) · Semester 2 · Group project · Web Development</div>
+    <h1 class="hero-title">Django <span>Drive Market</span></h1>
+    <p class="hero-subtitle">
+      A full-stack web application for a grocery drive service, built with Django and SQLite.
+      Five complete CRUD interfaces let staff manage product categories, products, customers,
+      orders and order lines — including bulk CSV import and printable order sheets with totals.
+    </p>
+    <div class="hero-meta">
+      <span class="meta-chip"><span class="dot"></span>Python 3 · Django 5</span>
+      <span class="meta-chip"><span class="dot"></span>SQLite · ORM</span>
+      <span class="meta-chip"><span class="dot"></span>Linux VM</span>
+      <span class="meta-chip"><span class="dot"></span>GitHub</span>
+      <span class="meta-chip"><span class="dot"></span>Group of 3</span>
+    </div>
+  </div>
+
+  <div class="content-wrap">
+
+    <!-- ENGLISH SUMMARY -->
+    <div class="section">
+      <div class="section-title">Project summary</div>
+      <div class="section-body">
+        This SAE is part of the <strong style="color:var(--white)">RT3 — IT competency</strong> block.
+        Working in a group of three, we built and deployed a data-management web application for a
+        grocery drive service. The site allows staff to create, read, update and delete records for
+        five interconnected data types: product categories, products (with photo upload), customers,
+        orders and order lines.
+        <br><br>
+        The application runs on a <strong style="color:var(--white)">Linux virtual machine</strong>
+        we configured from scratch — installing Python, Django and a web server. We used
+        <strong style="color:var(--white)">GitHub</strong> for version control and task tracking,
+        splitting work according to a Gantt chart produced at the start of the project.
+        <br><br>
+        Two standout features: a <strong style="color:var(--cyan)">bulk CSV product import</strong>
+        so operators can add many products at once, and a <strong style="color:var(--cyan)">formatted
+        order sheet</strong> that lists all items, quantities and the grand total.
+      </div>
+    </div>
+
+    <!-- AC -->
+    <div class="section">
+      <div class="section-title">Critical learning outcomes</div>
+      <div class="ac-grid">
+        <span class="ac-badge rt3">AC0311 · Use an IT system and its tools</span>
+        <span class="ac-badge rt3">AC0312 · Read, run, fix and modify a program</span>
+        <span class="ac-badge rt3">AC0313 · Translate an algorithm into a target language</span>
+        <span class="ac-badge rt3">AC0314 · Understand web architecture and technologies</span>
+        <span class="ac-badge rt3">AC0315 · Choose the right data management mechanisms</span>
+        <span class="ac-badge rt3">AC0316 · Work in a collaborative development environment</span>
+      </div>
+    </div>
+
+    <!-- ARCHITECTURE -->
+    <div class="section">
+      <div class="section-title">Application architecture — MVT pattern (AC0314)</div>
+      <div class="section-body" style="margin-bottom:0.75rem;">
+        Django follows the <strong style="color:var(--white)">Model – View – Template</strong> pattern.
+        The browser sends an HTTP request → the URL router dispatches it → the View handles the logic
+        and queries the Model (ORM → SQLite) → the Template renders the HTML response.Five models with foreign-key relationships and a many-to-many link between products and orders
+        via the explicit through-table
+      </div>
+
+      <!-- Version SVG intégrée -->
+      <!-- Si tu as une image PNG de l'architecture -->
+<div style="margin-top: 0.75rem; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border);">
+  <img src="cap_shemarela.png" alt="Architecture MVT" style="width: 100%; height: auto; display: block;"/>
+  <div style="padding: 0.4rem 0.8rem; font-family: var(--font-mono); font-size: 0.6rem; color: var(--text-dim); border-top: 1px solid var(--border); text-align: center;">
+    🏗️ Architecture MVT — Django request/response cycle
+  </div>
+</div>
+
+      <!-- Tableau récapitulatif -->
+      <table class="skills-table" style="margin-top:0.75rem;">
+        <thead>
+          <tr><th>Model</th><th>Key fields</th><th>Relationships</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong style="color:var(--white)">Categorie</strong></td>
+            <td><code style="font-family:var(--font-mono);font-size:0.8em;color:var(--text-dim)">nom, descriptif</code></td>
+            <td>← referenced by Produit</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--white)">Produit</strong></td>
+            <td><code style="font-family:var(--font-mono);font-size:0.8em;color:var(--text-dim)">nom, marque, prix, date_peremption, photo</code></td>
+            <td>FK → Categorie</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--white)">Client</strong></td>
+            <td><code style="font-family:var(--font-mono);font-size:0.8em;color:var(--text-dim)">nom, prenom, email, telephone, adresse, date_inscription</code></td>
+            <td>← referenced by Commande</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--white)">Commande</strong></td>
+            <td><code style="font-family:var(--font-mono);font-size:0.8em;color:var(--text-dim)">date (auto), statut</code></td>
+            <td>FK → Client · M2M → Produit via LigneCommande</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--white)">LigneCommande</strong></td>
+            <td><code style="font-family:var(--font-mono);font-size:0.8em;color:var(--text-dim)">quantite</code></td>
+            <td>FK → Commande · FK → Produit</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- KEY CODE -->
+    <div class="section">
+      <div class="section-title">Key code extracts (AC0312 · AC0313)</div>
+
+      <div class="section-body" style="margin-bottom:0.5rem;"><strong style="color:var(--white)">Order total — ORM calculation (models.py)</strong></div>
+      <div class="code-block"><span class="comment"># Sums quantity × unit price across all order lines</span>
+<span class="cmd">def</span> total(self):
+    <span class="cmd">return</span> sum(
+        ligne.produit.prix * ligne.quantite
+        <span class="cmd">for</span> ligne <span class="cmd">in</span> self.lignes.all()
+    )</div>
+
+      <div class="section-body" style="margin-top:1.25rem;margin-bottom:0.5rem;"><strong style="color:var(--white)">Bulk CSV product import (views.py)</strong></div>
+      <div class="code-block"><span class="cmd">def</span> produit_import(request):
+    fichier = request.FILES[<span class="val">'fichier_csv'</span>]
+    reader  = csv.DictReader(io.StringIO(fichier.read().decode(<span class="val">'utf-8'</span>)))
+
+    <span class="cmd">for</span> row <span class="cmd">in</span> reader:
+        <span class="comment"># Create category on the fly if it doesn't exist yet</span>
+        categorie, _ = Categorie.objects.get_or_create(
+            nom=row.get(<span class="val">'categorie_nom'</span>, <span class="val">''</span>).strip()
+        )
+        Produit.objects.create(
+            nom             = row[<span class="val">'nom'</span>].strip(),
+            marque          = row.get(<span class="val">'marque'</span>, <span class="val">''</span>).strip(),
+            prix            = row[<span class="val">'prix'</span>].strip(),
+            date_peremption = row.get(<span class="val">'date_peremption'</span>) <span class="cmd">or</span> <span class="cmd">None</span>,
+            categorie       = categorie,
+        )</div>
+
+      <div class="section-body" style="margin-top:1.25rem;margin-bottom:0.5rem;"><strong style="color:var(--white)">Expected CSV format</strong></div>
+      <div class="code-block"><span class="comment"># Header row required — columns in this order:</span>
+nom,marque,prix,date_peremption,categorie_nom
+
+<span class="comment"># Example rows:</span>
+Spaghettis Barilla,Barilla,1.29,2026-12-31,Pâtes
+Melon jaune,,0.99,,Fruits &amp; légumes
+Lait demi-écrémé,Lactel,0.89,2025-08-15,Produits laitiers
+
+<span class="comment"># Notes:</span>
+<span class="comment"># date_peremption → YYYY-MM-DD format, or leave empty</span>
+<span class="comment"># marque          → optional, leave empty if unknown</span>
+<span class="comment"># categorie_nom   → created automatically if it doesn't exist</span></div>
+
+      <div class="section-body" style="margin-top:1.25rem;margin-bottom:0.5rem;"><strong style="color:var(--white)">Order creation with atomic transaction (views.py)</strong></div>
+      <div class="code-block"><span class="cmd">def</span> commande_create(request):
+    form    = CommandeForm(request.POST <span class="cmd">or</span> <span class="cmd">None</span>)
+    formset = LigneCommandeFormSet(request.POST <span class="cmd">or</span> <span class="cmd">None</span>)
+
+    <span class="cmd">if</span> request.method == <span class="val">'POST'</span> <span class="cmd">and</span> form.is_valid():
+        <span class="cmd">with</span> transaction.atomic():   <span class="comment"># rolls back if any line fails</span>
+            commande = form.save()
+            formset  = LigneCommandeFormSet(request.POST, instance=commande)
+            <span class="cmd">if</span> formset.is_valid():
+                formset.save()
+                <span class="cmd">return</span> redirect(<span class="val">'boutique:commande_detail'</span>, pk=commande.pk)</div>
+    </div>
+
+    <!-- DEPLOYMENT -->
+    <div class="section">
+      <div class="section-title">Deployment on Linux VM (AC0311 · AC0316)</div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">VM setup</div>
+          <div class="card-body">
+            Ubuntu Server configured in VirtualBox. Static IP, SSH access enabled.
+            Python 3 + pip + virtual environment installed for dependency isolation.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Django installation</div>
+          <div class="card-body">
+            <code style="color:var(--cyan);font-family:var(--font-mono);font-size:0.85em">pip install django pillow</code>,
+            then <code style="color:var(--cyan);font-family:var(--font-mono);font-size:0.85em">python manage.py migrate</code>
+            to create the database and seed initial data via the Django admin.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">GitHub collaboration (AC0316)</div>
+          <div class="card-body">
+            Shared repository, one branch per feature. Commits by each group member traceable in history.
+            Gantt chart, database schema and presentation also stored in the repo.
+          </div>
+        </div>
+      </div>
+<br></br>
+
+    <!-- PERSONAL CONTRIBUTION -->
+    <!-- PERSONAL CONTRIBUTION -->
+<div class="section">
+  <div class="section-title">My personal contribution &amp; skills acquired</div>
+  <div class="section-body">
+    Within our three-person team, I was responsible for implementing the complete CRUD interfaces
+    for <strong style="color:var(--white)">Client</strong> (customers),
+    <strong style="color:var(--white)">Commande</strong> (orders) and
+    <strong style="color:var(--white)">LigneCommande</strong> (order lines) — three of the five
+    core data models of the application.
+    <br><br>
+    After completing these individual CRUD modules, I carried out the <strong style="color:var(--cyan)">fusion</strong>
+    (integration) of my work with the CRUD modules developed by my teammates for
+    <strong style="color:var(--white)">Produit</strong> (products) and
+    <strong style="color:var(--white)">Categorie</strong> (categories). This merge required
+    careful coordination to ensure all foreign-key relationships remained consistent,
+    particularly the links between <code style="color:var(--cyan);font-family:var(--font-mono);font-size:0.85em">Commande → Client</code>
+    and <code style="color:var(--cyan);font-family:var(--font-mono);font-size:0.85em">LigneCommande → Produit</code>.
+    <br><br>
+    The most challenging part was building the order formset with inline order lines and ensuring
+    <code style="color:var(--cyan);font-family:var(--font-mono);font-size:0.85em">transaction.atomic()</code>
+    prevented partial saves if any line was invalid. I also made sure the order total was correctly
+    calculated by aggregating quantity × unit price across all lines.
+    <br><br>
+    Working on a shared GitHub repository with feature branches taught me the importance of
+    clear task distribution — we encountered merge conflicts on
+    <code style="color:var(--cyan);font-family:var(--font-mono);font-size:0.85em">urls.py</code>
+    and <code style="color:var(--cyan);font-family:var(--font-mono);font-size:0.85em">models.py</code>
+    early on, which we resolved by agreeing on a clearer file ownership strategy and more frequent
+    <code style="color:var(--cyan);font-family:var(--font-mono);font-size:0.85em">git pull</code>
+    before starting new work.
+  </div>
+  <div class="ac-grid" style="margin-top:1rem;">
+    <span class="ac-badge rt3">✓ AC0311 — Used Linux, Python, Git, Django toolchain</span>
+    <span class="ac-badge rt3">✓ AC0312 — Read, debugged and modified existing code</span>
+    <span class="ac-badge rt3">✓ AC0313 — Translated data logic into Python / Django ORM</span>
+    <span class="ac-badge rt3">✓ AC0314 — Applied MVT architecture, URL routing, templates</span>
+    <span class="ac-badge rt3">✓ AC0315 — Chose SQLite + Django ORM for this use-case</span>
+    <span class="ac-badge rt3">✓ AC0316 — Used GitHub with feature branches and task tracking</span>
+  </div>
+</div>
+
+  </div>
+</main>
+</body>
+</html>

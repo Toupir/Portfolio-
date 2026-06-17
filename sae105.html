@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAE 1.05 – Traiter les données</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Styles additionnels pour l'affichage du code */
+    .file-browser {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .file-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .file-card:hover {
+      border-color: var(--cyan-dim);
+    }
+
+    .file-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 1.25rem;
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.2s;
+    }
+
+    .file-header:hover {
+      background: rgba(0,200,255,0.05);
+    }
+
+    .file-header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .file-icon {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--cyan);
+      background: rgba(0,200,255,0.1);
+      padding: 0.15rem 0.5rem;
+      border-radius: 3px;
+      border: 1px solid rgba(0,200,255,0.15);
+    }
+
+    .file-name {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    .file-badge {
+      font-size: 0.6rem;
+      font-family: var(--font-mono);
+      padding: 0.15rem 0.6rem;
+      border-radius: 12px;
+      background: rgba(0,229,160,0.1);
+      color: var(--green);
+      border: 1px solid rgba(0,229,160,0.2);
+    }
+
+    .file-badge.py { background: rgba(0,200,255,0.1); color: var(--cyan); border-color: rgba(0,200,255,0.2); }
+    .file-badge.ps1 { background: rgba(0,100,200,0.1); color: #4A9EFF; border-color: rgba(74,158,255,0.2); }
+    .file-badge.sh { background: rgba(255,140,66,0.1); color: var(--orange); border-color: rgba(255,140,66,0.2); }
+    .file-badge.json { background: rgba(255,200,50,0.1); color: #FFD54F; border-color: rgba(255,213,79,0.2); }
+    .file-badge.md { background: rgba(100,200,255,0.1); color: #64C8FF; border-color: rgba(100,200,255,0.2); }
+    .file-badge.txt { background: rgba(200,200,200,0.1); color: #AAA; border-color: rgba(200,200,200,0.15); }
+    .file-badge.zip { background: rgba(255,140,66,0.15); color: #FFB74D; border-color: rgba(255,140,66,0.25); }
+
+    .file-toggle {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      transition: transform 0.2s;
+    }
+
+    .file-toggle.open {
+      transform: rotate(90deg);
+    }
+
+    .file-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out;
+    }
+
+    .file-body.open {
+      max-height: 800px;
+      overflow-y: auto;
+    }
+
+    .file-body pre {
+      margin: 0;
+      padding: 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      line-height: 1.7;
+      color: var(--green);
+      background: #060D1A;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .file-body pre .comment { color: var(--text-dim); }
+    .file-body pre .cmd { color: var(--cyan); }
+    .file-body pre .val { color: var(--orange); }
+    .file-body pre .string { color: #FFB74D; }
+    .file-body pre .keyword { color: #7C4DFF; }
+    .file-body pre .function { color: #4FC3F7; }
+    .file-body pre .number { color: #FF8A65; }
+    .file-body pre .json-key { color: #64C8FF; }
+    .file-body pre .json-string { color: #FFB74D; }
+    .file-body pre .json-number { color: #FF8A65; }
+
+    .file-actions {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .file-actions a {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--text-dim);
+      padding: 0.2rem 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .file-actions a:hover {
+      color: var(--cyan);
+      border-color: var(--cyan);
+      text-decoration: none;
+      background: rgba(0,200,255,0.05);
+    }
+
+    /* Bouton de téléchargement ZIP */
+    .download-zip-section {
+      margin-top: 1.5rem;
+      padding: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      text-align: center;
+      transition: border-color 0.2s;
+    }
+
+    .download-zip-section:hover {
+      border-color: var(--cyan-dim);
+    }
+
+    .download-zip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.8rem 2rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--white);
+      background: linear-gradient(135deg, #1A2438 0%, #0B1120 100%);
+      border: 1px solid var(--cyan);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .download-zip-btn:hover {
+      background: linear-gradient(135deg, #1E2D45 0%, #111827 100%);
+      border-color: var(--cyan);
+      box-shadow: 0 0 20px rgba(0,200,255,0.1);
+      text-decoration: none;
+      transform: translateY(-2px);
+    }
+
+    .download-zip-btn .zip-icon {
+      font-size: 1.2rem;
+    }
+
+    .download-zip-btn .zip-desc {
+      font-size: 0.65rem;
+      font-weight: 400;
+      color: var(--text-dim);
+    }
+
+    .download-zip-info {
+      margin-top: 0.75rem;
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      font-family: var(--font-mono);
+    }
+
+    .file-info {
+      padding: 0.6rem 1.25rem;
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      border-bottom: 1px solid var(--border);
+      background: rgba(0,0,0,0.2);
+      font-family: var(--font-mono);
+    }
+
+    .file-info span {
+      color: var(--cyan);
+    }
+
+    /* Status du projet */
+    .project-status {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    .status-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+
+    .status-item .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .dot.green { background: var(--green); }
+    .dot.cyan { background: var(--cyan); }
+    .dot.orange { background: var(--orange); }
+
+    /* Syntax highlighting pour JSON */
+    .json-view {
+      background: #060D1A;
+      padding: 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      color: var(--text-dim);
+      border-radius: 0 0 var(--radius) var(--radius);
+    }
+
+    .json-view .key { color: #64C8FF; }
+    .json-view .string { color: #FFB74D; }
+    .json-view .number { color: #FF8A65; }
+    .json-view .bracket { color: #FFF; }
+    .json-view .comma { color: #555; }
+
+    /* Scrollbar custom */
+    .file-body::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .file-body::-webkit-scrollbar-track {
+      background: var(--surface);
+    }
+    .file-body::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 3px;
+    }
+    .file-body::-webkit-scrollbar-thumb:hover {
+      background: var(--cyan-dim);
+    }
+
+    @media (max-width: 768px) {
+      .file-header {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .file-actions {
+        margin-left: auto;
+      }
+      .download-zip-btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-label">Portfolio</div>
+    <div class="logo-name">Étudiant RT</div>
+    <div class="logo-sub">IUT Colmar · Dép. Réseaux &amp; Télécoms</div>
+  </div>
+  <div class="rack-label">// Navigation</div>
+  <a href="index.html" class="nav-link"><span class="port-dot"></span><span>Accueil</span></a>
+  <div class="rack-label">// SAE · Semestre 1</div>
+  <a href="sae102.html" class="nav-link"><span class="port-dot"></span><span class="sae-num">1.02</span><span>Réseaux informatiques</span></a>
+  <a href="sae104.html" class="nav-link"><span class="port-dot"></span><span class="sae-num">1.04</span><span>Se présenter sur Internet</span></a>
+  <a href="sae105.html" class="nav-link active"><span class="port-dot"></span><span class="sae-num">1.05</span><span>Traiter les données</span></a>
+  <a href="sae11.html" class="nav-link"><span class="port-dot"></span><span class="sae-num">1.1</span><span>Hygiène Informatique</span></a>
+  <div class="rack-label">// SAE · Semestre 2</div>
+  <a href="sae202.html" class="nav-link"><span class="port-dot"></span><span class="sae-num">2.02</span><span>Web Radio</span></a>
+  <a href="sae21.html" class="nav-link"><span class="port-dot"></span><span class="sae-num">2.1</span><span>Construire un réseau</span></a>
+  <a href="sae203.html" class="nav-link">
+    <span class="port-dot"></span>
+    <span class="sae-num">2.03</span>
+    <span>Django Drive Market</span>
+  </a>
+  <div class="sidebar-footer">IUT Colmar · RT · 2025-2026</div>
+</aside>
+
+<main class="main">
+
+  <div class="page-hero">
+    <div class="hero-eyebrow">SAE 1.05 · Semestre 1 · Programmation Python</div>
+    <h1 class="hero-title">Traiter les <span>données</span></h1>
+    <p class="hero-subtitle">
+      Développement d'un outil de reporting Python/PyQt5 pour localiser les gros fichiers
+      sur un disque dur. Interface graphique avec camembert interactif, légendes à cases à cocher,
+      et génération automatique d'un script PowerShell de suppression.
+    </p>
+    <div class="hero-meta">
+      <span class="meta-chip"><span class="dot"></span>Python 3 · PyQt5</span>
+      <span class="meta-chip"><span class="dot"></span>pathlib · json</span>
+      <span class="meta-chip"><span class="dot"></span>PowerShell</span>
+      <span class="meta-chip"><span class="dot"></span>Multiplateforme</span>
+    </div>
+    <div class="project-status">
+      <span class="status-item"><span class="dot green"></span> Scripts fonctionnels</span>
+      <span class="status-item"><span class="dot cyan"></span> Interface PyQt5</span>
+      <span class="status-item"><span class="dot orange"></span> 100 fichiers max</span>
+    </div>
+  </div>
+
+  <div class="content-wrap">
+
+    <!-- AC -->
+    <div class="section">
+      <div class="section-title">Apprentissages critiques mobilisés</div>
+      <div class="ac-grid">
+        <span class="ac-badge rt3">AC13.01 · Utiliser un système informatique et ses outils</span>
+        <span class="ac-badge rt3">AC13.02 · Lire, exécuter, corriger et modifier un programme</span>
+        <span class="ac-badge rt3">AC13.03 · Traduire un algorithme dans un langage</span>
+        <span class="ac-badge rt3">AC13.05 · Choisir les mécanismes de gestion de données</span>
+      </div>
+    </div>
+
+    <!-- ARCHITECTURE -->
+    <div class="section">
+      <div class="section-title">Architecture du projet – 3 scripts Python + 1 PowerShell</div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">Script 1 – Sélecteur de répertoire</div>
+          <div class="card-body">
+            Ouvre un <code>QFileDialog.getExistingDirectory</code> (PyQt5).
+            Retourne le chemin sélectionné au script PowerShell via stdout.
+            Utilise <code>pathlib</code> pour la compatibilité multiplateforme.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Script 2 – Analyse de l'arborescence</div>
+          <div class="card-body">
+            Parcourt récursivement le <code>répertoire_de_base</code> avec <code>Path.rglob("*")</code>.
+            Trie par taille décroissante, filtre par seuil et limite à 100 fichiers.
+            Exporte le résultat en JSON.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Script 3 – Interface graphique</div>
+          <div class="card-body">
+            Fenêtre à onglets PyQt5 : camembert (<code>QPieSeries</code>), légendes avec cases à cocher,
+            bouton de génération du script PowerShell de suppression.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Script PowerShell – Orchestrateur</div>
+          <div class="card-body">
+            Lance les scripts Python en séquence, passe les arguments, et génère le script de suppression
+            avec double confirmation utilisateur.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FICHIERS DU PROJET -->
+    <div class="section">
+      <div class="section-title">📁 Fichiers du projet</div>
+      <div class="section-body">
+        <p style="margin-bottom: 1rem;">
+          Cliquez sur un fichier pour afficher son contenu. Tous les scripts sont disponibles
+          en lecture et téléchargement.
+        </p>
+
+        <!-- 📦 BOUTON DE TÉLÉCHARGEMENT DU ZIP -->
+        <div class="download-zip-section">
+          <a href="sae-1.05.zip" download class="download-zip-btn">
+            <span class="zip-icon">📦</span>
+            <span>
+              Télécharger tous les fichiers
+              <span class="zip-desc"><br>sae105-projet.zip — 2.3 MB</span>
+            </span>
+          </a>
+          <div class="download-zip-info">
+            ⚡ Archive complète du projet — scripts Python, PowerShell, documentation et exemples JSON
+          </div>
+        </div>
+
+        <div class="file-browser">
+          <!-- analyze.ps1 -->
+          <div class="file-card">
+            <div class="file-header" onclick="toggleFile(this)">
+              <div class="file-header-left">
+                <span class="file-icon">⚡</span>
+                <span class="file-name">analyze.ps1</span>
+                <span class="file-badge ps1">PowerShell</span>
+                <span class="file-badge">Orchestrateur</span>
+              </div>
+              <div class="file-actions">
+                <a href="#" onclick="event.stopPropagation();downloadFile('analyze.ps1')">📥 Télécharger</a>
+                <span class="file-toggle">▶</span>
+              </div>
+            </div>
+            <div class="file-body">
+              <div class="file-info">📄 Script principal — Lance les 3 scripts Python en séquence</div>
+              <pre><span class="comment"># Determine python command</span>
+<span class="comment"># On Linux/Mac often python3, on Windows python.</span>
+<span class="comment"># Assume python is in path.</span>
+<span class="cmd">$pythonCmd</span> = <span class="string">"python3"</span> 
+<span class="cmd">if</span> (!(Get-Command <span class="cmd">$pythonCmd</span> -ErrorAction SilentlyContinue)) {
+    <span class="cmd">$pythonCmd</span> = <span class="string">"python"</span>
+}
+
+Write-Output <span class="string">"=== Outil de Reporting SAÉ 1.05 ==="</span>
+
+<span class="comment"># Etape 1 : Selection du dossier</span>
+Write-Output <span class="string">"[1/3] Sélection du répertoire..."</span>
+<span class="cmd">$repertoire_base</span> = &amp; <span class="cmd">$pythonCmd</span> src/scripts/select_dir.py
+<span class="cmd">$repertoire_base</span> = <span class="cmd">$repertoire_base</span>.Trim()
+
+<span class="cmd">if</span> (-not <span class="cmd">$repertoire_base</span>) {
+    Write-Output <span class="string">"Erreur : Aucun répertoire sélectionné."</span>
+    <span class="cmd">exit</span>
+}
+
+<span class="cmd">if</span> (Test-Path <span class="cmd">$repertoire_base</span>) {
+    Write-Output <span class="string">"Répertoire cible : </span><span class="cmd">$repertoire_base</span><span class="string">"</span>
+    
+    <span class="comment"># Etape 2 : Analyse</span>
+    Write-Output <span class="string">"[2/3] Analyse des fichiers en cours..."</span>
+    &amp; <span class="cmd">$pythonCmd</span> src/scripts/analyze_dir.py <span class="string">"</span><span class="cmd">$repertoire_base</span><span class="string">"</span>
+    
+    <span class="cmd">if</span> (Test-Path <span class="string">"gros_fichiers.json"</span>) {
+        <span class="comment"># Etape 3 : Affichage</span>
+        Write-Output <span class="string">"[3/3] Lancement de l'interface graphique..."</span>
+        &amp; <span class="cmd">$pythonCmd</span> main.py <span class="string">"gros_fichiers.json"</span> <span class="string">"</span><span class="cmd">$repertoire_base</span><span class="string">"</span>
+    } <span class="cmd">else</span> {
+        Write-Output <span class="string">"Erreur : Le fichier JSON n'a pas été généré."</span>
+    }
+    
+} <span class="cmd">else</span> {
+    Write-Output <span class="string">"Erreur : Le répertoire </span><span class="cmd">$repertoire_base</span><span class="string"> n'existe pas."</span>
+}</pre>
+            </div>
+          </div>
+
+          <!-- analyze.sh -->
+          <div class="file-card">
+            <div class="file-header" onclick="toggleFile(this)">
+              <div class="file-header-left">
+                <span class="file-icon">🐧</span>
+                <span class="file-name">analyze.sh</span>
+                <span class="file-badge sh">Bash</span>
+                <span class="file-badge">Linux</span>
+              </div>
+              <div class="file-actions">
+                <a href="#" onclick="event.stopPropagation();downloadFile('analyze.sh')">📥 Télécharger</a>
+                <span class="file-toggle">▶</span>
+              </div>
+            </div>
+            <div class="file-body">
+              <div class="file-info">🐧 Version Bash pour Linux/macOS</div>
+              <pre><span class="comment">#!/bin/bash</span>
+
+<span class="comment"># Configuration</span>
+PYTHON_CMD=<span class="string">"python3"</span>
+
+<span class="cmd">echo</span> <span class="string">"=== Outil de Reporting SAÉ 1.05 (Linux) ==="</span>
+
+<span class="comment"># 1. Sélection du répertoire</span>
+<span class="cmd">echo</span> <span class="string">"[1/3] Sélection du répertoire..."</span>
+REPO_BASE=<span class="cmd">$($PYTHON_CMD</span> src/scripts/select_dir.py<span class="cmd">)</span>
+
+<span class="comment"># Check if REPO_BASE is empty</span>
+<span class="cmd">if</span> [ -z <span class="string">"</span><span class="cmd">$REPO_BASE</span><span class="string">"</span> ]; <span class="cmd">then</span>
+    <span class="cmd">echo</span> <span class="string">"Erreur : Aucun répertoire sélectionné ou fermeture de la fenêtre."</span>
+    <span class="cmd">exit</span> 1
+<span class="cmd">fi</span>
+
+<span class="cmd">echo</span> <span class="string">"Répertoire cible : </span><span class="cmd">$REPO_BASE</span><span class="string">"</span>
+
+<span class="comment"># 2. Analyse</span>
+<span class="cmd">echo</span> <span class="string">"[2/3] Analyse des fichiers en cours..."</span>
+<span class="cmd">$PYTHON_CMD</span> src/scripts/analyze_dir.py <span class="string">"</span><span class="cmd">$REPO_BASE</span><span class="string">"</span>
+
+<span class="comment"># 3. Affichage</span>
+<span class="cmd">if</span> [ -f <span class="string">"gros_fichiers.json"</span> ]; <span class="cmd">then</span>
+    <span class="cmd">echo</span> <span class="string">"[3/3] Lancement de l'interface graphique..."</span>
+    <span class="cmd">$PYTHON_CMD</span> main.py <span class="string">"gros_fichiers.json"</span> <span class="string">"</span><span class="cmd">$REPO_BASE</span><span class="string">"</span>
+<span class="cmd">else</span>
+    <span class="cmd">echo</span> <span class="string">"Erreur : Le fichier JSON n'a pas été généré."</span>
+<span class="cmd">fi</span></pre>
+            </div>
+          </div>
+
+          <!-- main.py -->
+          <div class="file-card">
+            <div class="file-header" onclick="toggleFile(this)">
+              <div class="file-header-left">
+                <span class="file-icon">🐍</span>
+                <span class="file-name">main.py</span>
+                <span class="file-badge py">Python</span>
+                <span class="file-badge">Script n°3</span>
+              </div>
+              <div class="file-actions">
+                <a href="#" onclick="event.stopPropagation();downloadFile('main.py')">📥 Télécharger</a>
+                <span class="file-toggle">▶</span>
+              </div>
+            </div>
+            <div class="file-body">
+              <div class="file-info">🐍 Script n°3 — Interface graphique PyQt5</div>
+              <pre><span class="keyword">import</span> sys
+<span class="keyword">import</span> json
+<span class="keyword">import</span> random
+<span class="keyword">from</span> PyQt5.QtWidgets <span class="keyword">import</span> QApplication, QFileDialog
+<span class="keyword">from</span> PyQt5.QtGui <span class="keyword">import</span> QColor
+
+<span class="comment"># Import provided classes</span>
+<span class="keyword">from</span> src.gui.Creation_Onglets <span class="keyword">import</span> Onglets
+<span class="keyword">from</span> src.gui.Creation_Camembert <span class="keyword">import</span> Camembert
+<span class="keyword">from</span> src.gui.Creation_Legendes <span class="keyword">import</span> Legendes
+<span class="keyword">from</span> src.gui.Creation_Boutons <span class="keyword">import</span> Boutons
+
+NB_LEGENDES_PAR_PAGE = <span class="number">25</span>
+
+<span class="keyword">def</span> <span class="function">generer_couleurs</span>(nb):
+    couleurs = []
+    <span class="keyword">for</span> _ <span class="keyword">in</span> range(nb):
+        couleurs.append(QColor(random.randint(<span class="number">0</span>, <span class="number">255</span>), random.randint(<span class="number">0</span>, <span class="number">255</span>), random.randint(<span class="number">0</span>, <span class="number">255</span>)))
+    <span class="keyword">return</span> couleurs
+
+<span class="keyword">class</span> <span class="function">ApplicationManager</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, json_file, repertoire_base):
+        self.json_file = json_file
+        self.repertoire_base = repertoire_base
+        self.liste_fichiers = self.charger_donnees()
+        self.liste_couleurs = generer_couleurs(max(len(self.liste_fichiers), <span class="number">100</span>))
+        self.fenetre = <span class="keyword">None</span>
+        self.pages_legendes = []
+
+    <span class="keyword">def</span> <span class="function">charger_donnees</span>(self):
+        <span class="keyword">try</span>:
+            <span class="keyword">with</span> open(self.json_file, <span class="string">'r'</span>, encoding=<span class="string">'utf-8'</span>) <span class="keyword">as</span> f:
+                <span class="keyword">return</span> json.load(f)
+        <span class="keyword">except</span> Exception <span class="keyword">as</span> e:
+            <span class="cmd">print</span>(<span class="string">f"Erreur chargement JSON: {e}"</span>)
+            <span class="keyword">return</span> []
+
+    <span class="keyword">def</span> <span class="function">creation_script_suppression</span>(self):
+        script_path = <span class="string">"delete_files.ps1"</span>
+        <span class="cmd">print</span>(<span class="string">f"Génération du script {script_path}..."</span>)
+        
+        lines = []
+        lines.append(<span class="string">'Write-Output "Script PowerShell pour supprimer des fichiers sans confirmation"'</span>)
+        lines.append(<span class="string">'Write-Output "Attention : cette suppression est définitivement ..."'</span>)
+        lines.append(<span class="string">'$reponse = Read-Host "Veuillez confirmer la suppression de tous ces fichiers : (OUI)"'</span>)
+        lines.append(<span class="string">'if ($reponse -eq "OUI") {'</span>)
+        lines.append(<span class="string">'    $confirmation = Read-Host "Etes-vous bien certain(e) ? (OUI)"'</span>)
+        lines.append(<span class="string">'    if ($confirmation -eq "OUI") {'</span>)
+        
+        count = <span class="number">0</span>
+        <span class="keyword">for</span> page_legende <span class="keyword">in</span> self.pages_legendes:
+            etats = page_legende.recupere_etats_case_a_cocher()
+            start_index = page_legende.num_legende_start
+            
+            <span class="keyword">for</span> i, is_checked <span class="keyword">in</span> enumerate(etats):
+                <span class="keyword">if</span> is_checked:
+                    idx = start_index + i
+                    <span class="keyword">if</span> idx &lt; len(self.liste_fichiers):
+                        file_path = self.liste_fichiers[idx][<span class="number">0</span>]
+                        lines.append(<span class="string">f'        Remove-Item -Path "{file_path}" -Force'</span>)
+                        count += <span class="number">1</span>
+
+        lines.append(<span class="string">'    } else {'</span>)
+        lines.append(<span class="string">'        Write-Output "Opération annulée..."'</span>)
+        lines.append(<span class="string">'    }'</span>)
+        lines.append(<span class="string">'}'</span>)
+        lines.append(<span class="string">'else {'</span>)
+        lines.append(<span class="string">'    Write-Output "Opération annulée..."'</span>)
+        lines.append(<span class="string">'}'</span>)
+        
+        <span class="keyword">with</span> open(script_path, <span class="string">"w"</span>, encoding=<span class="string">"utf-8"</span>) <span class="keyword">as</span> f:
+            f.write(<span class="string">"\n"</span>.join(lines))
+            
+        <span class="cmd">print</span>(<span class="string">f"Script généré avec {count} fichiers à supprimer."</span>)
+
+    <span class="keyword">def</span> <span class="function">run</span>(self):
+        app = QApplication(sys.argv)
+            
+        self.fenetre = Onglets()
+        
+        <span class="keyword">if</span> self.liste_fichiers:
+            cam = Camembert(self.liste_fichiers, self.liste_couleurs)
+            layout_cam = cam.dessine_camembert()
+            self.fenetre.add_onglet(<span class="string">"Camembert"</span>, layout_cam)
+            
+            num_files = len(self.liste_fichiers)
+            num_pages = (num_files + NB_LEGENDES_PAR_PAGE - <span class="number">1</span>) // NB_LEGENDES_PAR_PAGE
+            
+            <span class="keyword">for</span> p <span class="keyword">in</span> range(num_pages):
+                start_idx = p * NB_LEGENDES_PAR_PAGE
+                leg = Legendes(self.liste_fichiers, self.liste_couleurs, start_idx)
+                self.pages_legendes.append(leg)
+                
+                layout_leg = leg.dessine_legendes()
+                self.fenetre.add_onglet(<span class="string">f"Légende {p + 1}"</span>, layout_leg)
+                
+        boutons = Boutons(self.repertoire_base, self.creation_script_suppression)
+        layout_boutons = boutons.dessine_boutons()
+        self.fenetre.add_onglet(<span class="string">"IHM"</span>, layout_boutons)
+        
+        self.fenetre.show()
+        sys.exit(app.exec_())
+
+<span class="keyword">if</span> __name__ == <span class="string">"__main__"</span>:
+    
+    json_path = <span class="string">"gros_fichiers.json"</span>
+    repo_base = <span class="string">"Repertoire Par Defaut"</span>
+    
+    <span class="keyword">if</span> len(sys.argv) &gt; <span class="number">1</span>:
+        json_path = sys.argv[<span class="number">1</span>]
+    
+    <span class="keyword">if</span> len(sys.argv) &gt; <span class="number">2</span>:
+        repo_base = sys.argv[<span class="number">2</span>]
+            
+    manager = ApplicationManager

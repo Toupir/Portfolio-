@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAE 1.02 – Réseaux informatiques</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .proof-img { width:100%; display:block; border-radius:4px; }
+    .site-link-card {
+      display:flex; align-items:center; gap:1.25rem;
+      background:var(--surface); border:1px solid var(--cyan-dim);
+      border-radius:var(--radius); padding:1.25rem 1.5rem;
+      text-decoration:none; transition:all 0.2s;
+      margin-top:1rem;
+    }
+    .site-link-card:hover { background:var(--surface2); border-color:var(--cyan); text-decoration:none; }
+    .site-link-icon { font-size:2rem; flex-shrink:0; }
+    .site-link-text .site-link-title { font-size:0.95rem; font-weight:700; color:var(--white); margin-bottom:0.2rem; }
+    .site-link-text .site-link-sub   { font-size:0.78rem; color:var(--text-dim); }
+    .site-link-arrow { margin-left:auto; color:var(--cyan); font-family:var(--font-mono); font-size:1.1rem; }
+  </style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-label">Portfolio</div>
+    <div class="logo-name">Étudiant RT</div>
+    <div class="logo-sub">IUT Colmar · Dép. Réseaux &amp; Télécoms</div>
+  </div>
+  <div class="rack-label">// Navigation</div>
+  <a href="index.html" class="nav-link"><span class="port-dot"></span><span>Accueil</span></a>
+  <div class="rack-label">// SAE · Semestre 1</div>
+  <a href="sae102.html" class="nav-link active"><span class="port-dot"></span><span class="sae-num">1.02</span><span>Réseaux informatiques</span></a>
+  <a href="sae104.html" class="nav-link"><span class="port-dot"></span><span class="sae-num">1.04</span><span>Se présenter sur Internet</span></a>
+  <a href="sae105.html" class="nav-link"><span class="port-dot"></span><span class="sae-num">1.05</span><span>Traiter les données</span></a>
+  <a href="sae11.html"  class="nav-link"><span class="port-dot"></span><span class="sae-num">1.1</span><span>Hygiène Informatique</span></a>
+  <div class="rack-label">// SAE · Semestre 2</div>
+  <a href="sae202.html" class="nav-link"><span class="port-dot"></span><span class="sae-num">2.02</span><span>Web Radio</span></a>
+  <a href="sae21.html"  class="nav-link"><span class="port-dot"></span><span class="sae-num">2.1</span><span>Construire un réseau</span></a>
+  <a href="sae203.html" class="nav-link"><span class="port-dot"></span><span class="sae-num">2.03</span><span>Django Drive Market</span></a>
+  <div class="sidebar-footer">IUT Colmar · RT · 2025-2026</div>
+</aside>
+
+<main class="main">
+
+  <div class="page-hero">
+    <div class="hero-eyebrow">SAE 1.02 · Semestre 1 · Documentation technique</div>
+    <h1 class="hero-title">S'initier aux <span>réseaux informatiques</span></h1>
+    <p class="hero-subtitle">
+      Déploiement d'une infrastructure réseau multi-VLAN pour une succursale d'entreprise :
+      commutateur Cisco 2960, routage inter-VLAN Router-on-a-Stick, serveur DHCP Linux
+      et extension VTP. Simulé sur EVE-NG.
+    </p>
+    <div class="hero-meta">
+      <span class="meta-chip"><span class="dot"></span>EVE-NG · Cisco IOS</span>
+      <span class="meta-chip"><span class="dot"></span>Linux DHCP</span>
+      <span class="meta-chip"><span class="dot"></span>4 VLANs · Router-on-a-Stick</span>
+    </div>
+  </div>
+
+  <div class="content-wrap">
+
+    <!-- AC -->
+    <div class="section">
+      <div class="section-title">Apprentissages critiques mobilisés</div>
+      <div class="ac-grid">
+        <span class="ac-badge rt1">AC11.02 · Architecture des systèmes numériques</span>
+        <span class="ac-badge rt1">AC11.03 · Configurer le réseau local</span>
+        <span class="ac-badge rt1">AC11.04 · Systèmes d'exploitation &amp; administration</span>
+        <span class="ac-badge rt1">AC11.05 · Identifier dysfonctionnements réseau</span>
+      </div>
+    </div>
+
+    <!-- PLAN D'ADRESSAGE avec vraie image -->
+    <div class="section">
+      <div class="section-title">Plan d'adressage VLSM (AC11.02)</div>
+      <div class="section-body" style="margin-bottom:0.75rem;">
+        Le réseau <strong style="color:var(--white)">172.20.65.0/24</strong> est segmenté en 4 VLANs
+        avec des tailles adaptées au nombre d'hôtes par zone (VLSM).
+      </div>
+      <div class="proof-block">
+        <div class="proof-header">
+          <div class="proof-dots"><div class="proof-dot pd-r"></div><div class="proof-dot pd-y"></div><div class="proof-dot pd-g"></div></div>
+          Tableau d'adressage — SAE 1.02
+        </div>
+        <img class="proof-img" src="plan_adressage.png" alt="Plan d'adressage VLSM">
+      </div>
+    </div>
+
+    <!-- TOPOLOGIE EVE-NG avec vraie image -->
+    <div class="section">
+      <div class="section-title">Topologie EVE-NG (AC11.03)</div>
+      <div class="section-body" style="margin-bottom:0.75rem;">
+        Quatre machines (Dir. VLAN 10, VPC-Util VLAN 20, Serveur Linux VLAN 30, VPC-Admin VLAN 40)
+        reliées à un commutateur principal, lui-même connecté à un routeur et à un second commutateur.
+      </div>
+      <div class="proof-block">
+        <div class="proof-header">
+          <div class="proof-dots"><div class="proof-dot pd-r"></div><div class="proof-dot pd-y"></div><div class="proof-dot pd-g"></div></div>
+          Capture EVE-NG — topologie réseau
+        </div>
+        <img class="proof-img" src="topologie_eve.png" alt="Topologie réseau EVE-NG">
+      </div>
+    </div>
+
+    <!-- CONFIGS CLÉS -->
+    <div class="section">
+      <div class="section-title">Configurations clés (AC11.03 · AC11.04)</div>
+
+      <div class="section-body" style="margin-bottom:0.5rem;"><strong style="color:var(--white)">Switch Cisco 2960 — VLANs &amp; trunk</strong></div>
+      <div class="code-block"><span class="comment">! Création des VLANs</span>
+<span class="cmd">vlan</span> <span class="val">10</span> / <span class="val">20</span> / <span class="val">30</span> / <span class="val">40</span>
+
+<span class="comment">! Port access VLAN 20 (Utilisateurs)</span>
+<span class="cmd">interface range</span> <span class="val">e1/0 - 3</span>
+ <span class="cmd">switchport mode access</span>
+ <span class="cmd">switchport access vlan</span> <span class="val">20</span>
+
+<span class="comment">! Trunk vers le Routeur</span>
+<span class="cmd">interface</span> <span class="val">e0/0</span>
+ <span class="cmd">switchport trunk encapsulation dot1q</span>
+ <span class="cmd">switchport mode trunk</span>
+ <span class="cmd">switchport trunk allowed vlan</span> <span class="val">10,20,30,40</span></div>
+
+      <div class="section-body" style="margin-top:1.25rem;margin-bottom:0.5rem;"><strong style="color:var(--white)">Routeur Cisco 2811 — Router-on-a-Stick</strong></div>
+      <div class="code-block"><span class="comment">! Sous-interface VLAN 20 (Utilisateurs /26)</span>
+<span class="cmd">interface</span> <span class="val">e0/0.20</span>
+ <span class="cmd">encapsulation dot1Q</span> <span class="val">20</span>
+ <span class="cmd">ip address</span> <span class="val">172.20.65.62 255.255.255.192</span>
+ <span class="cmd">ip helper-address</span> <span class="val">172.20.65.73</span>
+
+<span class="comment">! Sous-interface VLAN 10 (Direction /29)</span>
+<span class="cmd">interface</span> <span class="val">e0/0.10</span>
+ <span class="cmd">encapsulation dot1Q</span> <span class="val">10</span>
+ <span class="cmd">ip address</span> <span class="val">172.20.65.70 255.255.255.248</span>
+ <span class="cmd">ip helper-address</span> <span class="val">172.20.65.73</span></div>
+
+      <div class="section-body" style="margin-top:1.25rem;margin-bottom:0.5rem;"><strong style="color:var(--white)">Serveur DHCP Linux — isc-dhcp-server</strong></div>
+      <div class="code-block"><span class="comment"># Scope VLAN 20 (Utilisateurs)</span>
+subnet <span class="val">172.20.65.0</span> netmask <span class="val">255.255.255.192</span> {
+  range <span class="val">172.20.65.1 172.20.65.60</span>;
+  option routers <span class="val">172.20.65.62</span>;
+}
+
+<span class="comment"># Scope VLAN 10 (Direction)</span>
+subnet <span class="val">172.20.65.64</span> netmask <span class="val">255.255.255.248</span> {
+  range <span class="val">172.20.65.65 172.20.65.69</span>;
+  option routers <span class="val">172.20.65.70</span>;
+}</div>
+
+      <div class="section-body" style="margin-top:1.25rem;margin-bottom:0.5rem;"><strong style="color:var(--white)">Extension VTP — second commutateur</strong></div>
+      <div class="code-block"><span class="comment">! Switch principal → Serveur VTP</span>
+<span class="cmd">vtp domain</span> <span class="val">RTC</span>
+<span class="cmd">vtp mode server</span>
+
+<span class="comment">! Switch extension → Client VTP</span>
+<span class="cmd">vtp domain</span> <span class="val">RTC</span>
+<span class="cmd">vtp mode client</span>
+<span class="comment">! → show vlan brief côté client confirme la réception des VLAN 10/20/30/40</span></div>
+    </div>
+
+    <!-- VÉRIFICATIONS -->
+    <div class="section">
+      <div class="section-title">Vérifications &amp; diagnostic (AC11.05)</div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">show vlan brief</div>
+          <div class="card-body">Vérifie que les 4 VLANs existent et que les ports sont bien assignés.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">show interfaces trunk</div>
+          <div class="card-body">Confirme le lien trunk vers le routeur avec les VLANs autorisés.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">ip dhcp (VPC)</div>
+          <div class="card-body">Déclenche le processus DORA et valide l'attribution d'IP depuis le serveur Linux.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Ping inter-VLAN</div>
+          <div class="card-body"><code>ping 172.20.65.78</code> depuis un autre VLAN valide le routage inter-VLAN.</div>
+        </div>
+      </div>
+    </div>
+
+
+
+  </div>
+</main>
+</body>
+</html>
