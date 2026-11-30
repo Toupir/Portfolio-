@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAE 3.02 – Carrefour connecté</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-label">Portfolio</div>
+    <div class="logo-name">Étudiant RT</div>
+    <div class="logo-sub">IUT Colmar · Dép. Réseaux &amp; Télécoms</div>
+  </div>
+  <div class="rack-label">// Navigation</div>
+  <a href="index.html" class="nav-link"><span class="port-dot"></span><span>Accueil</span></a>
+  <div class="rack-label">// SAE · Semestre 1</div>
+  <a href="sae102.html" class="nav-link"><span class="port-dot"></span><span class="sae-num">1.02</span><span>Réseaux informatiques</span></a>
+  <a href="sae104.html" class="nav-link"><span class="port-dot"></span><span class="sae-num">1.04</span><span>Se présenter sur Internet</span></a>
+  <a href="sae105.html" class="nav-link"><span class="port-dot"></span><span class="sae-num">1.05</span><span>Traiter les données</span></a>
+  <a href="sae11.html"  class="nav-link"><span class="port-dot"></span><span class="sae-num">1.1</span><span>Hygiène Informatique</span></a>
+  <div class="rack-label">// SAE · Semestre 2</div>
+  <a href="sae202.html"  class="nav-link"><span class="port-dot"></span><span class="sae-num">2.02</span><span>Web Radio</span></a>
+  <a href="sae21.html"   class="nav-link"><span class="port-dot"></span><span class="sae-num">2.1</span><span>Construire un réseau</span></a>
+  <a href="sae203.html"  class="nav-link"><span class="port-dot"></span><span class="sae-num">2.03</span><span>Django Drive Market</span></a>
+  <div class="rack-label">// SAE · Semestre 3</div>
+  <a href="sae302.html" class="nav-link active"><span class="port-dot"></span><span class="sae-num">3.02</span><span>Carrefour connecté</span></a>
+  <div class="sidebar-footer">IUT Colmar · RT · 2025-2026</div>
+</aside>
+
+<main class="main">
+
+  <div class="page-hero">
+    <div class="hero-eyebrow">SAE 3.02 · Semestre 3 · Application communicante</div>
+    <h1 class="hero-title">Simulation d'un <span>carrefour connecté</span></h1>
+    <p class="hero-subtitle">
+      Prototype qui détecte un véhicule d'urgence à l'approche d'un carrefour et adapte la signalisation
+      pour lui laisser le passage. Chaque véhicule est un client TCP qui envoie son état au contrôleur du
+      carrefour ; les données de chaque simulation sont enregistrées dans une base MariaDB sur une seconde VM.
+    </p>
+    <div class="hero-meta">
+      <span class="meta-chip"><span class="dot"></span>Python 3 · PyQt6</span>
+      <span class="meta-chip"><span class="dot"></span>Sockets TCP · JSON · select()</span>
+      <span class="meta-chip"><span class="dot"></span>MariaDB · 2 VM</span>
+      <span class="meta-chip"><span class="dot"></span>170 tests automatiques</span>
+    </div>
+    <div class="repo-actions">
+      <a class="repo-link" href="https://github.com/paulbcp/SAE-3.02" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        Voir le code sur GitHub
+      </a>
+      <span class="repo-path">github.com/paulbcp/SAE-3.02</span>
+    </div>
+  </div>
+
+  <div class="content-wrap">
+
+    <!-- AC -->
+    <div class="section">
+      <div class="section-title">Apprentissages critiques mobilisés</div>
+      <div class="ac-grid">
+        <span class="ac-badge rt1">AC11.03 · Configurer le réseau local</span>
+        <span class="ac-badge rt1">AC11.04 · Systèmes d'exploitation &amp; administration</span>
+        <span class="ac-badge rt1">AC11.05 · Identifier les dysfonctionnements</span>
+        <span class="ac-badge rt2">AC12.05 · Communiquer avec un tiers</span>
+        <span class="ac-badge rt3">AC13.02 · Lire, exécuter, corriger un programme</span>
+        <span class="ac-badge rt3">AC13.03 · Traduire un algorithme</span>
+        <span class="ac-badge rt3">AC13.05 · Gestion de données</span>
+        <span class="ac-badge rt3">AC13.06 · Travail collaboratif</span>
+      </div>
+    </div>
+
+    <!-- BESOIN -->
+    <div class="section">
+      <div class="section-title">Le besoin du client</div>
+      <div class="section-body">
+        Le client est un chef de projet chargé de la régulation des véhicules d'urgence. Il veut
+        <strong style="color:var(--white)">identifier automatiquement un véhicule prioritaire</strong> qui approche
+        d'un carrefour et <strong style="color:var(--white)">adapter la signalisation</strong> pour lui garantir un passage
+        rapide et sûr. Le prototype modélise trois carrefours interchangeables : <strong style="color:var(--white)">stop</strong>,
+        <strong style="color:var(--white)">feux</strong> et <strong style="color:var(--white)">giratoire à feux</strong>.
+        Le périmètre a été fixé dans un cahier des charges avec des priorités MoSCoW, puis comparé au résultat dans un bilan
+        (<strong style="color:var(--cyan)">AC12.05</strong>).
+      </div>
+    </div>
+
+    <!-- ARCHITECTURE -->
+    <div class="section">
+      <div class="section-title">Architecture client / serveur sur deux VM (AC11.03)</div>
+      <div class="topo-wrap">
+        <svg viewBox="0 0 680 330" xmlns="http://www.w3.org/2000/svg" style="max-width:680px;width:100%;">
+          <rect width="680" height="330" fill="#060D1A" rx="8"/>
+
+          <!-- VM appli -->
+          <rect x="20" y="20" width="440" height="290" rx="8" fill="none" stroke="#007BA8" stroke-width="1" stroke-dasharray="5,3"/>
+          <text x="36" y="40" fill="#00C8FF" font-family="JetBrains Mono,monospace" font-size="9">VM appli · APPLI_IP</text>
+
+          <!-- Vehicules -->
+          <rect x="40" y="60" width="130" height="34" rx="5" fill="#1A2438" stroke="#00E5A0" stroke-width="1"/>
+          <text x="105" y="81" fill="#00E5A0" font-family="JetBrains Mono,monospace" font-size="8" text-anchor="middle">Véhicule v0 (thread)</text>
+          <rect x="40" y="104" width="130" height="34" rx="5" fill="#1A2438" stroke="#00E5A0" stroke-width="1"/>
+          <text x="105" y="125" fill="#00E5A0" font-family="JetBrains Mono,monospace" font-size="8" text-anchor="middle">Véhicule v1 (thread)</text>
+          <rect x="40" y="148" width="130" height="34" rx="5" fill="#1A2438" stroke="#FF4F6A" stroke-width="1"/>
+          <text x="105" y="169" fill="#FF4F6A" font-family="JetBrains Mono,monospace" font-size="8" text-anchor="middle">Véhicule d'urgence</text>
+          <text x="105" y="200" fill="#3D4A5C" font-family="JetBrains Mono,monospace" font-size="7" text-anchor="middle">jusqu'à 14 clients TCP</text>
+
+          <!-- Serveur -->
+          <rect x="250" y="80" width="180" height="80" rx="6" fill="#1A2438" stroke="#00C8FF" stroke-width="1.5"/>
+          <text x="340" y="102" fill="#00C8FF" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">ServeurIntersection</text>
+          <text x="340" y="118" fill="#8A9BBC" font-family="JetBrains Mono,monospace" font-size="7" text-anchor="middle">select() · port 5000</text>
+          <text x="340" y="132" fill="#8A9BBC" font-family="JetBrains Mono,monospace" font-size="7" text-anchor="middle">contrôleur stop / feux / giratoire</text>
+          <text x="340" y="146" fill="#3D4A5C" font-family="JetBrains Mono,monospace" font-size="7" text-anchor="middle">priorité au véhicule d'urgence</text>
+
+          <line x1="170" y1="77" x2="250" y2="105" stroke="#00E5A0" stroke-width="1"/>
+          <line x1="170" y1="121" x2="250" y2="120" stroke="#00E5A0" stroke-width="1"/>
+          <line x1="170" y1="165" x2="250" y2="140" stroke="#FF4F6A" stroke-width="1"/>
+          <text x="210" y="62" fill="#8A9BBC" font-family="JetBrains Mono,monospace" font-size="7" text-anchor="middle">état JSON →</text>
+          <text x="210" y="200" fill="#8A9BBC" font-family="JetBrains Mono,monospace" font-size="7" text-anchor="middle">← consigne</text>
+
+          <!-- QThread + IHM -->
+          <rect x="250" y="200" width="180" height="34" rx="5" fill="#1A2438" stroke="#3D4A5C" stroke-width="1"/>
+          <text x="340" y="221" fill="#8A9BBC" font-family="JetBrains Mono,monospace" font-size="8" text-anchor="middle">SimulationThread (QThread)</text>
+          <rect x="250" y="256" width="180" height="34" rx="5" fill="#1A2438" stroke="#3D4A5C" stroke-width="1"/>
+          <text x="340" y="277" fill="#8A9BBC" font-family="JetBrains Mono,monospace" font-size="8" text-anchor="middle">Fenêtre PyQt6</text>
+          <line x1="340" y1="160" x2="340" y2="200" stroke="#3D4A5C" stroke-width="1"/>
+          <line x1="340" y1="234" x2="340" y2="256" stroke="#3D4A5C" stroke-width="1"/>
+          <text x="350" y="249" fill="#3D4A5C" font-family="JetBrains Mono,monospace" font-size="7">pyqtSignal</text>
+
+          <!-- VM base -->
+          <rect x="500" y="90" width="160" height="110" rx="8" fill="none" stroke="#FF8C42" stroke-width="1" stroke-dasharray="5,3"/>
+          <text x="514" y="108" fill="#FF8C42" font-family="JetBrains Mono,monospace" font-size="9">VM base · BASE_IP</text>
+          <rect x="515" y="120" width="130" height="64" rx="5" fill="#1A2438" stroke="#FF8C42" stroke-width="1.5"/>
+          <text x="580" y="142" fill="#FF8C42" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">MariaDB</text>
+          <text x="580" y="157" fill="#8A9BBC" font-family="JetBrains Mono,monospace" font-size="7" text-anchor="middle">base « carrefour »</text>
+          <text x="580" y="171" fill="#3D4A5C" font-family="JetBrains Mono,monospace" font-size="7" text-anchor="middle">bind-address 0.0.0.0</text>
+
+          <line x1="430" y1="120" x2="515" y2="150" stroke="#FF8C42" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <text x="472" y="128" fill="#FF8C42" font-family="JetBrains Mono,monospace" font-size="7" text-anchor="middle">TCP 3306</text>
+          <text x="580" y="225" fill="#3D4A5C" font-family="JetBrains Mono,monospace" font-size="7" text-anchor="middle">VirtualBox · accès par pont</text>
+        </svg>
+      </div>
+      <div class="section-body" style="margin-top:0.75rem;">
+        Les deux VM sont en accès par pont sur le même réseau. La simulation tourne sur la VM appli et écrit ses données
+        sur la VM base à travers le réseau. Il a fallu régénérer l'adresse MAC de la VM clonée pour que les deux machines
+        n'obtiennent pas la même IP.
+      </div>
+    </div>
+
+    <!-- PROTOCOLE -->
+    <div class="section">
+      <div class="section-title">Protocole V2I : une ligne JSON par message (AC13.02 · AC13.03)</div>
+      <div class="section-body" style="margin-bottom:0.5rem;">
+        Premier problème rencontré : TCP est un flux, donc deux messages pouvaient arriver collés ou coupés en deux,
+        ce qui provoquait des <code>JSONDecodeError</code>. La solution retenue : chaque message tient sur une ligne,
+        et un tampon reconstitue les lignes complètes à la réception.
+      </div>
+      <div class="proof-block">
+        <div class="proof-header">
+          <div class="proof-dots">
+            <div class="proof-dot pd-r"></div>
+            <div class="proof-dot pd-y"></div>
+            <div class="proof-dot pd-g"></div>
+          </div>
+          Code/Protocole.py
+        </div>
+        <div class="proof-body">TAILLE_MAX = 65536      <span style="color:var(--text-dim)"># une « ligne » plus longue n'est pas un message valide</span>
+
+def encoder(message):
+    <span style="color:var(--text-dim)">"""dict -> octets prêts à être envoyés (une ligne)."""</span>
+    return (json.dumps(message, separators=(",", ":")) + <span style="color:var(--orange)">"\n"</span>).encode(<span style="color:var(--orange)">"utf-8"</span>)
+
+class LecteurLignes:
+    <span style="color:var(--text-dim)">"""Reconstitue les messages à partir des morceaux d'octets reçus."""</span>
+    def alimenter(self, octets):
+        self.__tampon += octets
+        messages = []
+        while True:
+            fin = self.__tampon.find(b<span style="color:var(--orange)">"\n"</span>)
+            if fin &lt; 0:
+                break
+            ligne = bytes(self.__tampon[:fin])
+            del self.__tampon[:fin + 1]
+            try:
+                message = json.loads(ligne.decode(<span style="color:var(--orange)">"utf-8"</span>))
+            except ValueError:
+                self.invalides += 1
+                continue
+            ...</div>
+      </div>
+      <div class="section-body" style="margin-top:0.75rem;">
+        Le serveur surveille toutes les connexions avec <code>select()</code> et répond à chaque véhicule par sa consigne :
+        état des feux, autorisation d'entrer dans le carrefour et distance de l'obstacle devant lui. L'interface ne touche
+        jamais au réseau : un <code>QThread</code> fait le lien et ne communique avec la fenêtre que par <code>pyqtSignal</code>.
+      </div>
+    </div>
+
+    <!-- PRIORITE -->
+    <div class="section">
+      <div class="section-title">Gestion du véhicule d'urgence</div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">Carrefour à feux</div>
+          <div class="card-body">Le bras du véhicule d'urgence passe au vert et reste vert jusqu'à sa sortie, puis les feux reprennent leur cycle.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Giratoire à feux</div>
+          <div class="card-body">Même règle : seul le bras d'arrivée du véhicule prioritaire est ouvert pendant sa traversée.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Stop</div>
+          <div class="card-body">Le véhicule d'urgence passe sans s'arrêter, les autres bras attendent qu'il ait quitté le carrefour.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Choix modifié en cours de projet</div>
+          <div class="card-body">Prévu : 20 % de chances par véhicule. Constaté : 62 % des groupes de 10 véhicules en avaient au moins deux. Passage à un seul véhicule d'urgence par simulation, 10 s après le lancement.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BASE DE DONNEES -->
+    <div class="section">
+      <div class="section-title">Base de données MariaDB (AC13.05)</div>
+      <div class="section-body" style="margin-bottom:0.75rem;">
+        Le schéma enregistre chaque simulation, ses véhicules, le véhicule d'urgence, les événements datés et une mesure
+        statistique par seconde. Les écritures se font dans un thread à part : si la base tombe, la simulation continue
+        et se reconnecte.
+      </div>
+      <table class="skills-table">
+        <thead>
+          <tr><th>Table / vue</th><th>Contenu</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>simulation</code></td><td>Un lancement d'un type de carrefour (stop, feux, giratoire), avec début et fin</td></tr>
+          <tr><td><code>vehicule</code></td><td>Entrée, sortie, mouvement, vitesse, heures d'entrée et de sortie, temps d'attente</td></tr>
+          <tr><td><code>vehicule_prioritaire</code></td><td>Début, fin et durée de la priorité du véhicule d'urgence</td></tr>
+          <tr><td><code>evenement</code></td><td>Changements de feu, entrées et sorties du carrefour, conflits</td></tr>
+          <tr><td><code>statistiques</code></td><td>Une mesure par seconde : nombre de véhicules, vitesse moyenne, conflits</td></tr>
+          <tr><td><code>v_resume_simulation</code></td><td>Vue : durée, nombre de véhicules, attente et vitesse moyennes par simulation</td></tr>
+        </tbody>
+      </table>
+      <div class="code-block"><span class="comment">-- Extrait de sql/02_schema.sql</span>
+<span class="cmd">CREATE TABLE IF NOT EXISTS</span> vehicule_prioritaire (
+    vehicule_id       <span class="val">INT UNSIGNED NOT NULL PRIMARY KEY</span>,
+    debut_priorite    <span class="val">DATETIME(3) NULL</span>,   <span class="comment">-- il prend la main sur les feux</span>
+    fin_priorite      <span class="val">DATETIME(3) NULL</span>,   <span class="comment">-- les feux reprennent leur cycle</span>
+    duree_priorite_s  <span class="val">FLOAT NULL</span>,
+    <span class="cmd">CONSTRAINT</span> fk_prioritaire_vehicule <span class="cmd">FOREIGN KEY</span> (vehicule_id)
+        <span class="cmd">REFERENCES</span> vehicule (id) <span class="cmd">ON DELETE CASCADE</span>
+);</div>
+    </div>
+
+    <!-- DEPLOIEMENT -->
+    <div class="section">
+      <div class="section-title">Déploiement sur la VM base (AC11.04)</div>
+      <div class="section-body" style="margin-bottom:0.5rem;">
+        Installation de MariaDB sous Linux, ouverture aux connexions réseau et création d'un utilisateur dédié à l'application.
+      </div>
+      <div class="code-block"><span class="comment"># En root sur la VM base</span>
+<span class="cmd">apt install</span> <span class="val">mariadb-server</span>
+<span class="cmd">nano</span> /etc/mysql/mariadb.conf.d/50-server.cnf   <span class="comment"># bind-address = 0.0.0.0</span>
+<span class="cmd">systemctl restart</span> <span class="val">mariadb</span>
+<span class="cmd">ss -tlnp | grep</span> <span class="val">3306</span>                        <span class="comment"># doit afficher 0.0.0.0:3306</span>
+
+<span class="comment">-- Dans la console MariaDB</span>
+<span class="cmd">CREATE DATABASE IF NOT EXISTS</span> carrefour <span class="cmd">CHARACTER SET</span> <span class="val">utf8mb4</span>;
+<span class="cmd">CREATE USER IF NOT EXISTS</span> <span class="val">'sae'@'APPLI_IP'</span> <span class="cmd">IDENTIFIED BY</span> <span class="val">'…'</span>;
+<span class="cmd">GRANT ALL PRIVILEGES ON</span> carrefour.* <span class="cmd">TO</span> <span class="val">'sae'@'APPLI_IP'</span>;</div>
+      <div class="section-body" style="margin-top:1rem;margin-bottom:0.5rem;">
+        Sur la VM appli : environnement virtuel Python, fichier <code>.env</code> pour la connexion à la base, puis lancement.
+      </div>
+      <div class="code-block"><span class="cmd">python3 -m venv</span> .venv
+<span class="cmd">source</span> .venv/bin/activate
+<span class="cmd">python -m pip install -r</span> requirement.txt      <span class="comment"># PyQt6, mariadb</span>
+<span class="cmd">mariadb -h</span> <span class="val">BASE_IP</span> <span class="cmd">-u</span> sae <span class="cmd">-p</span> carrefour       <span class="comment"># test de connexion</span>
+<span class="cmd">python</span> lancer.py <span class="val">feux</span>                       <span class="comment"># ou stop / giratoire</span>
+<span class="cmd">python</span> Code/consulter_bdd.py <span class="val">--prioritaires</span>   <span class="comment"># lire les données enregistrées</span></div>
+    </div>
+
+    <!-- DEPANNAGE -->
+    <div class="section">
+      <div class="section-title">Dépannage documenté (AC11.05)</div>
+      <table class="skills-table">
+        <thead>
+          <tr><th>Symptôme</th><th>Cause</th><th>Solution</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Les deux VM ont la même IP</td><td>VM clonée avec la même adresse MAC</td><td>Régénérer la MAC dans VirtualBox</td></tr>
+          <tr><td><code>Can't connect to server</code></td><td><code>bind-address</code> non modifié ou mauvaise IP</td><td>Vérifier <code>0.0.0.0:3306</code> avec <code>ss</code></td></tr>
+          <tr><td><code>Access denied for user 'sae'</code></td><td>Mot de passe différent de celui du <code>.env</code></td><td>Recréer l'utilisateur, corriger le <code>.env</code></td></tr>
+          <tr><td>Erreur <code>pip install mariadb</code></td><td>Manque <code>libmariadb-dev</code>, <code>gcc</code>, <code>python3-dev</code></td><td>Installer les paquets en root</td></tr>
+          <tr><td><code>Qt platform plugin "xcb"</code></td><td>Paquet <code>libxcb-cursor0</code> manquant</td><td>L'installer, ou lancer avec <code>--console</code></td></tr>
+          <tr><td><code>ModuleNotFoundError</code></td><td>Majuscule dans un nom de fichier (Linux les distingue)</td><td>Aligner le nom du fichier sur l'import</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- RESULTATS -->
+    <div class="section">
+      <div class="section-title">Résultats et vérifications</div>
+      <div class="proof-block">
+        <div class="proof-header">
+          <div class="proof-dots">
+            <div class="proof-dot pd-r"></div>
+            <div class="proof-dot pd-y"></div>
+            <div class="proof-dot pd-g"></div>
+          </div>
+          bilan_projet.pdf — ce que le prototype a prouvé
+        </div>
+        <div class="proof-body"><span style="color:var(--green)">✓</span>  Tous les « Must have » et les deux « Should have » du cahier des charges réalisés
+<span style="color:var(--green)">✓</span>  170 tests automatiques
+<span style="color:var(--green)">✓</span>  Simulations longues : 9 × 600 s, 1 750 véhicules
+      0 collision · 0 feu grillé · 0 STOP franchi sans arrêt · 0 arrêt dans le carrefour
+<span style="color:var(--green)">✓</span>  Persistance MariaDB avec reconnexion automatique
+<span style="color:var(--orange)">–</span>  Non développé (Could have) : graphiques de statistiques, rejeu d'un scénario</div>
+      </div>
+    </div>
+
+    <!-- GITHUB -->
+    <div class="section">
+      <div class="section-title">Code source et travail collaboratif (AC13.06)</div>
+      <div class="section-body" style="margin-bottom:0.75rem;">
+        Le projet est versionné sur GitHub : code Python, scripts SQL, liste des dépendances, README de déploiement pas à pas
+        et bilan du projet.
+      </div>
+      <div class="card-grid">
+        <a class="card repo-card" href="https://github.com/paulbcp/SAE-3.02" target="_blank" rel="noopener">
+          <div class="card-title">paulbcp / SAE-3.02</div>
+          <div class="card-body">Installer la simulation de carrefour sur deux VM.<br>Python · PyQt6 · MariaDB</div>
+          <span class="sae-card-link">Ouvrir le dépôt</span>
+        </a>
+        <div class="card">
+          <div class="card-title">Organisation du dépôt</div>
+          <div class="card-body"><code>Code/</code> 12 modules Python · <code>sql/</code> schéma de la base · <code>lancer.py</code> · <code>requirement.txt</code> · <code>.env.example</code> · <code>README.md</code> · <code>bilan_projet.pdf</code></div>
+        </div>
+      </div>
+      <div class="code-block"><span class="comment"># Récupérer le projet</span>
+<span class="cmd">git clone</span> <span class="val">https://github.com/paulbcp/SAE-3.02.git</span></div>
+    </div>
+
+  </div>
+</main>
+</body>
+</html>

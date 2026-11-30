@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
 /* === RESET & BASE === */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -486,6 +488,40 @@ a:hover { text-decoration: underline; }
 .pill-done { background: rgba(0,229,160,0.1); color: var(--green); border: 1px solid rgba(0,229,160,0.25); }
 .pill-wip  { background: rgba(255,140,66,0.1); color: var(--orange); border: 1px solid rgba(255,140,66,0.25); }
 
+/* === GITHUB REPO LINK === */
+.repo-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.repo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--bg);
+  background: var(--cyan);
+  border-radius: var(--radius);
+  padding: 0.55rem 1rem;
+  transition: background 0.15s;
+}
+
+.repo-link:hover { background: var(--white); text-decoration: none; }
+.repo-link:focus-visible, .repo-card:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+
+.repo-path {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-dim);
+}
+
+.repo-card { display: block; text-decoration: none; }
+.repo-card:hover { text-decoration: none; }
+
 /* === RESPONSIVE === */
 @media (max-width: 768px) {
   .sidebar { display: none; }
@@ -493,6 +529,5 @@ a:hover { text-decoration: underline; }
   .page-hero { padding: 2rem 1.25rem; }
   .content-wrap { padding: 1.5rem 1.25rem; }
   .hero-title { font-size: 1.6rem; }
+  .skills-table { display: block; overflow-x: auto; }
 }
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
